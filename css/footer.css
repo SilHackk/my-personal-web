@@ -1,0 +1,11 @@
+/* footer.css: Poraštė (puslapio apačia). */
+
+/* 9. Poraštė ---------------------------------------------------------------- */
+.site-footer { margin-top: var(--section-gap); border-top: 1px solid var(--hairline); }
+.footer-inner {
+  display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  padding: 28px var(--gutter) 40px;
+  font-size: .8125rem; color: var(--muted);
+}
+.footer-inner a { text-decoration: none; }
+.footer-inner a:hover { color: var(--ink); }

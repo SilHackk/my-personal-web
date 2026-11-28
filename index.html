@@ -1,125 +1,557 @@
-<!doctype html> <!-- Doctype deklaracija nurodo, kad tai yra HTML5 dokumentas -->
-<html lang="en"> <!-- Nustato dokumento kalbą į anglų -->
-<head> <!-- Galva, kurioje yra meta informacija, stiliai ir skriptai -->
-  <title>Silvija Būbnelytė · Portfolio</title> <!-- seo --> 
+<!doctype html>
+<!--
+  silvijabu.com: pagrindinis puslapis.
 
-  <meta charset="UTF-8"> <!-- encoding -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- responsive design -->
-  <meta name="robots" content="index, follow"> <!-- seo -->
-  <meta name="author" content="Silvija Būbnelytė"> <!-- seo -->
-
-  <meta name="description" content="Silvija Būbnelytė’s portfolio (Vilnius Tech): AI Systems, programming skills, projects, and experience."> <!-- seo -->
-  <meta name="keywords" content="Silvija Būbnelytė, portfolio, Vilnius Tech, AI Systems, HTML, CSS, JavaScript, Python"> <!-- seo -->
+  KAIP REDAGUOTI
+  - Tekstai: keisk tiesiai šiame faile. Kiekviena sekcija pažymėta komentaru  ===== PAVADINIMAS =====.
+  - Nuotrauka: įmesk savo failą (.jpg, .jpeg, .png, .webp) į images/ aplanką ir pakeisk src="images/...".
+  - Nuotraukos pozicija (kuri dalis matosi apkarpius): style="--focus: X% Y%"
+        X: 0% = kairė, 50% = centras, 100% = dešinė
+        Y: 0% = viršus, 50% = centras, 100% = apačia
+  - Nuotraukos rėmelio proporcija: style="--ratio: 4 / 5" ant <figure> (pvz., 1 / 1, 3 / 4, 16 / 9).
+  - Dizainas (spalvos, šriftai, tarpai): css/variables.css.
+    Kitos dalys: css/header.css, css/hero.css, css/sections.css, css/form.css, css/footer.css,
+    mobili versija: css/responsive.css.
+  - Elgsena (tamsus režimas, mobilus meniu, animacijos): js/site.js.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silvija Būbnelytė · AI × Beauty</title>
+  <meta name="description" content="Silvija Būbnelytė is an Artificial Intelligence Systems student at VILNIUS TECH building an explainable AI makeup consultant.">
+  <meta name="author" content="Silvija Būbnelytė">
   <link rel="canonical" href="https://silvijabu.com/">
-  <meta property="og:title" content="Silvija Būbnelytė · Portfolio">
-  <meta property="og:description" content="Portfolio: skills, projects, and experience."> <!-- seo -->
-  <meta property="og:type" content="website"> <!-- seo -->
-  <meta property="og:image" content="../images/profile.jpg"> <!-- seo -->
-  <meta name="twitter:card" content="summary_large_image">  <!-- seo -->
 
-  <link rel="stylesheet" href="css/styles.css"> <!-- Pagrindinis stilius -->
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script> <!-- Išorinis skriptas animuotam teksto efektui -->
+  <!-- Kaip atrodo nuoroda, pasidalinta socialiniuose tinkluose -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://silvijabu.com/">
+  <meta property="og:title" content="Silvija Būbnelytė · AI × Beauty">
+  <meta property="og:description" content="AI systems student building explainable beauty tech.">
+  <meta property="og:image" content="https://silvijabu.com/images/3.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Pritaiko išsaugotą temą dar prieš puslapiui atsirandant, kad tamsiame režime nemirksėtų balta -->
+  <script>
+    document.documentElement.classList.add("js");
+    try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  </script>
+
+  <!-- Šriftai: Cormorant Garamond (antraštės) + Inter (tekstas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&display=swap">
+
+  <!-- Dizainas, išskaidytas pagal sritis. Tvarka svarbi: variables.css pirmas, responsive.css paskutinis. -->
+  <link rel="stylesheet" href="css/variables.css">  <!-- spalvos, šriftai, tarpai -->
+  <link rel="stylesheet" href="css/base.css">       <!-- bendri stiliai, mygtukai, nuotraukos -->
+  <link rel="stylesheet" href="css/header.css">     <!-- viršutinis meniu -->
+  <link rel="stylesheet" href="css/hero.css">       <!-- pirmas ekranas -->
+  <link rel="stylesheet" href="css/sections.css">   <!-- visos sekcijos -->
+  <link rel="stylesheet" href="css/form.css">       <!-- kontaktų forma -->
+  <link rel="stylesheet" href="css/footer.css">     <!-- poraštė -->
+  <link rel="stylesheet" href="css/responsive.css"> <!-- telefonas / planšetė -->
 </head>
 
-<body> <!-- Kūnas, kuriame yra matomas turinys -->
-<header class="header"> <!-- Antraštė su navigacija -->
-  <a class="skip-link" href="#main">Skip to content</a> <!-- Praleidimo nuoroda, skirta pagerinti prieinamumą -->
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="header-inner"> <!-- Vidinis konteineris antraštėje, skirtas išdėstymui -->
-    <nav class="menu" aria-label="Primary navigation"> <!-- Pagrindinė navigacija su ARIA etikete -->
-      <a href="index.html" aria-current="page">Home</a> <!-- Nuoroda į pagrindinį puslapį, pažymėta kaip esama -->
-      <a href="html/resume.html">Resume</a>
-      <a href="html/contact.html">Contact</a>
-      <button class="btn" type="button" onclick="toggleTheme()" aria-label="Toggle light/dark theme">🌗</button> <!-- Mygtukas temos perjungimui -->
-    </nav> <!-- Užbaigia navigaciją -->
-  </div> <!-- Užbaigia vidinį konteinerį antraštėje -->
-</header> <!-- Užbaigia antraštę -->
+<!-- ===== ANTRAŠTĖ (meniu) ===== -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top">Silvija Būbnelytė</a>
 
-<!-- HERO (full page photo) -->
-<section class="hero-cover" aria-label="Intro"> <!-- Hero sekcija su dideliu fono paveikslėliu ir įvadiniu tekstu -->
-  <div class="hero-overlay"> <!-- Pusiau skaidrus sluoksnis virš fono paveikslėlio, skirtas geresniam teksto matomumui -->
-    <h1>Silvija Būbnelytė</h1> <!-- Pagrindinis antraštės tekstas -->
-    <p class="typing-line">  
-      <strong><span class="typed" data-typed-items="Student, Developer, Content creator, Model, Explorer, Makeup Artist"></span></strong> <!-- Dinamiškai keičiamas tekstas su animacija -->
-    </p> <!-- Užbaigia įvadinę eilutę -->
-    <div class="divider"></div>   <!-- Dekoratyvinė linija, skirianti įvadinę dalį nuo likusio turinio -->
-  </div> <!-- Užbaigia hero overlay -->
-</section> <!-- Užbaigia hero sekciją -->
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="#now">Now building</a>
+      <a href="#product">Product</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-<main id="main"> <!-- Pagrindinis turinys, su id "main" praleidimo nuorodai -->
-  <!-- ABOUT: photo left, text right -->
-  <section class="section"> <!-- Apie mane sekcija su nuotrauka ir tekstu -->
-    <div class="container about-grid"> <!-- Konteineris su grid išdėstymu, skirtas apie mane turiniui -->
-      <div class="card about-photo"> <!-- Kortelė su nuotrauka, skirta apie mane sekcijai -->
-        <img class="profile-photo" src="../images/3.jpeg" alt="Portrait photo of Silvija"> <!-- Portreto nuotrauka su alt tekstu -->
-      </div>
-
-      <aside class="card"> <!-- Šoninė kortelė su tekstu, skirta apie mane sekcijai -->
-        <h2>About me</h2> <!-- Antraštė apie mane -->
-
-        <table class="table" aria-label="Summary">
-          <thead> <!-- Antraštė lentelėje, skirta santraukai -->
-            <tr><th>Section</th><th>Info</th></tr>
-          </thead> 
-          <tbody> <!-- Lentelės turinys, skirta santraukai --> 
-            <tr><td>Location</td><td>Vilnius, Lithuania</td></tr>
-            <tr><td>Study program</td><td>Artificial Intelligence Systems</td></tr>
-            <tr>
-              <td>Status</td>
-              <td><span class="badge">Telia Internship</span></td>
-            </tr>
-          </tbody>
-        </table>
-
-        <h3 style="margin-top:18px"></h3>
-        <dl class="kv"> <!-- Apibrėžimų sąrašas, skirtas įgūdžiams, stiprybėms ir veikloms -->
-          <dt>Skills</dt><dd>C/C++/JS/HTML/CSS/Python</dd>
-          <dt>Strengths</dt><dd>Fast learning, technical background</dd>
-          <dt>Activities</dt><dd>Hackathons and IT conferences</dd>
-        </dl>
-      </aside>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.25"/>
+          <path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="menu-lines" aria-hidden="true"></span>
+      </button>
     </div>
-  </section>
+  </div>
+</header>
 
-  <!-- PROJECTS BELOW -->
-<section class="more-about">
-  <div class="container">
-    <div class="card">
-      <h2>Read more about me</h2>
+<main id="main">
 
-      <div class="projects">
-        <a href="html/projects.html" class="project more-card">
-          <img src="../images/4.jpeg" alt="IT projects">
-          <h3>IT projects</h3>
-          <p>Practical development through real-world projects.</p>
-        </a>
-
-        <a href="html/erasmus.html" class="project more-card">
-          <img src="../images/5.jpeg" alt="Erasmus Spain">
-          <h3>Erasmus Spain</h3>
-          <p>Stepping outside my comfort zone to grow internationally.</p>
-        </a>
-
-        <a href="html/hobbies.html" class="project more-card">
-          <img src="../images/6.jpeg" alt="Modeling, Makeup and Content Creation">
-          <h3>Modeling, Makeup and Content Creation</h3>
-          <p>Balancing technology with creativity and self-expression.</p>
-        </a>
+<!-- ===== HERO ===== -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">VILNIUS TECH · Artificial Intelligence Systems</p>
+      <h1 id="hero-title" class="display">Silvija Būbnelytė</h1>
+      <!-- Kitas variantas: "Where AI meets aesthetics: I build AI products people actually enjoy using." -->
+      <p class="tagline">AI systems student building explainable beauty tech.</p>
+      <p class="lead">
+        I'm a fourth-year Artificial Intelligence Systems student in Vilnius.
+        My work sits where technology meets aesthetics: I'm building an AI makeup
+        consultant that explains its recommendations, not just makes them.
+      </p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#projects">Projects</a>
+        <a class="btn btn-outline" href="#contact">Contact</a>
       </div>
+    </div>
 
+    <!-- Pagrindinė nuotrauka. Keisk src, --focus (pozicija) ir --ratio (proporcija). -->
+    <figure class="photo hero-figure" style="--ratio: 4 / 5">
+      <img src="images/3.jpeg" width="1204" height="1600" style="--focus: 50% 15%"
+           alt="Silvija Būbnelytė standing by a grand piano in a bright room, wearing a black and cream outfit"
+           fetchpriority="high">
+    </figure>
+  </div>
+</section>
+
+<!-- ===== 01 NOW BUILDING (baigiamasis darbas) ===== -->
+<section class="section" id="now" aria-labelledby="now-title">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="num">01</span>
+      <p class="eyebrow">Now building · Bachelor's thesis</p>
+    </header>
+
+    <div class="split">
+      <div>
+        <h2 id="now-title" class="h2">An AI makeup consultant that explains itself</h2>
+        <p class="status"><span class="dot" aria-hidden="true"></span>In progress</p>
+      </div>
+      <div class="prose">
+        <h3 class="label">Problem</h3>
+        <p>
+          Most people don't know which colours, products or techniques suit them.
+          A generic product list doesn't build trust; personal advice with a clear
+          reason behind it does.
+        </p>
+        <h3 class="label">Approach</h3>
+        <p>
+          Locate facial landmarks and regions (MediaPipe and similar tools), then
+          compare rule-based recommendations with a machine-learning approach.
+          Every suggestion comes with a short explanation of why it was made.
+        </p>
+      </div>
+    </div>
+
+    <ul class="principles" role="list">
+      <li>
+        <h3 class="h4">Consent first</h3>
+        <p>Photos are analysed only with the user's clear permission.</p>
+      </li>
+      <li>
+        <h3 class="h4">Estimates, not truths</h3>
+        <p>A skin tone read from a photo depends on light and camera. The user can always correct it.</p>
+      </li>
+      <li>
+        <h3 class="h4">Honest about limits</h3>
+        <p>Where the system may be biased is evaluated and stated openly.</p>
+      </li>
+    </ul>
+
+    <!-- Progreso žurnalas. Naują įrašą dėk VIRŠUJE. Klasės: is-next (planuojama), is-now (dabar), is-done (atlikta). -->
+    <div class="log">
+      <h3 class="label">Progress log</h3>
+      <ol class="timeline" role="list">
+        <li class="timeline-item is-next">
+          <span class="timeline-date">Next</span>
+          <div>
+            <p class="timeline-title">First small experiment</p>
+            <p class="timeline-text">Run the pipeline on 10–20 openly licensed face images and compare simple recommendation rules against a few agreed evaluation criteria.</p>
+          </div>
+        </li>
+        <li class="timeline-item is-now">
+          <span class="timeline-date">Nov 2026</span>
+          <div>
+            <p class="timeline-title">Pilot code started <span class="tag">Now</span></p>
+            <!-- [[TODO: patikslink, ką tiksliai daro pilotinis kodas]] -->
+            <p class="timeline-text">Early prototype work on the face-analysis part of the system.</p>
+          </div>
+        </li>
+        <li class="timeline-item is-done">
+          <span class="timeline-date">Nov 2026</span>
+          <div>
+            <p class="timeline-title">Direction set</p>
+            <p class="timeline-text">Chose explainable, personalised makeup recommendations as the thesis direction.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
+
+<!-- ===== 02 THE PRODUCT (juoda juosta) ===== -->
+<section class="section section-inverse" id="product" aria-labelledby="product-title">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="num">02</span>
+      <p class="eyebrow">The product</p>
+    </header>
+    <div class="split">
+      <div>
+        <h2 id="product-title" class="h2">From thesis to product</h2>
+      </div>
+      <div class="prose">
+        <p>
+          The thesis prototype is the starting point for a consumer app. Upload a
+          photo, describe the look you want, your budget and what's already in your
+          bag, and get makeup suggestions with the reasoning behind them.
+        </p>
+        <ol class="steps" role="list">
+          <li><span class="step-num">01</span>Upload a photo</li>
+          <li><span class="step-num">02</span>Describe the look and budget</li>
+          <li><span class="step-num">03</span>Get explained suggestions</li>
+        </ol>
+        <p class="note">In development, not public yet. The app will live on its own site.</p>
+        <div class="actions">
+          <!-- [[TODO: kai bus programėlės svetainė, atkomentuok ir įrašyk nuorodą]]
+          <a class="btn btn-solid" href="https://..." target="_blank" rel="noopener">Visit the app</a>
+          -->
+          <a class="btn btn-outline" href="#contact" data-topic="Early access to the app">Ask about early access</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 PROJECTS ===== -->
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="num">03</span>
+      <p class="eyebrow">Projects</p>
+    </header>
+    <h2 id="projects-title" class="h2">Selected work</h2>
+
+    <!-- Pagrindinis projektas: Telia (tik aukšto lygio aprašymas) -->
+    <article class="featured">
+      <div class="featured-head">
+        <p class="meta">Telia Lietuva · Internship project · Aug – Oct 2026</p>
+        <h3 class="h3">AI assistant for technical support</h3>
+      </div>
+      <div class="featured-body">
+        <div class="prose">
+          <h4 class="label">Problem</h4>
+          <p>Engineers kept asking similar questions across Teams channels, and the same answers were given by hand again and again.</p>
+          <h4 class="label">What I did</h4>
+          <p>
+            Collected and structured more than 1,000 messages from three channels and
+            analysed about 100 of them in detail with my supervisor. Built a category
+            scheme for recurring issues, then tested two routes: a Copilot Studio agent
+            and a Python classifier combined with an LLM.
+          </p>
+          <h4 class="label">What I learned</h4>
+          <p>
+            How much data quality and rare classes shape the results, what real
+            integration work involves, and how access rights inside an organisation
+            decide what is possible.
+          </p>
+          <!-- [[TODO: vadovo įvertinimas 10 — ar rodyti viešai?]] -->
+        </div>
+        <div class="featured-side">
+          <h4 class="label">Architecture</h4>
+          <ol class="flow" role="list">
+            <li>Teams</li>
+            <li>Power Automate</li>
+            <li>Microsoft Lists / OneDrive</li>
+            <li>Python classifier / LLM</li>
+            <li>Reply in Teams</li>
+          </ol>
+          <h4 class="label">Methods</h4>
+          <ul class="chips" role="list">
+            <li>TF-IDF + Logistic Regression</li>
+            <li>Linear SVC</li>
+            <li>Cross-validation</li>
+            <li>F1 score</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Kiti projektai: kopijuok vieną <article class="project"> bloką, kad pridėtum naują -->
+    <div class="project-grid">
+      <article class="project">
+        <p class="meta">VILNIUS TECH</p>
+        <h3 class="h4">Virtual teacher</h3>
+        <!-- [[TODO: mano dalis projekte]] -->
+        <p>Turning course material into a digital teacher: virtual avatars, generated lessons and quizzes, and image extraction from PDFs.</p>
+        <ul class="chips chips-sm" role="list"><li>Generative AI</li><li>Team project</li></ul>
+      </article>
+
+      <article class="project">
+        <p class="meta">Family project</p>
+        <h3 class="h4"><a href="https://daugiameciaiaugalai.lt" target="_blank" rel="noopener">daugiameciaiaugalai.lt <span aria-hidden="true">↗</span></a></h3>
+        <!-- [[TODO: ką tiksliai dariau (dizainas, turinys, platforma?)]] -->
+        <p>A website for a family business growing perennial plants.</p>
+        <ul class="chips chips-sm" role="list"><li>Web</li></ul>
+      </article>
+
+      <article class="project">
+        <p class="meta">Universidad de Alicante · Erasmus · 2025</p>
+        <h3 class="h4">EV charging system</h3>
+        <p>An EV charging management system built from separate services that talk over a network. The real value for me was understanding how networked components communicate and how Docker packages and runs them.</p>
+        <ul class="chips chips-sm" role="list"><li>Distributed systems</li><li>Networking</li><li>Docker</li></ul>
+      </article>
+
+      <article class="project">
+        <p class="meta">Personal project · 2024</p>
+        <h3 class="h4">Finance tracker</h3>
+        <p>A simple income and expense tracker with basic charts, written to practise object-oriented design in Python.</p>
+        <ul class="chips chips-sm" role="list"><li>Python</li><li>OOP</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 EXPERIENCE ===== -->
+<section class="section" id="experience" aria-labelledby="experience-title">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="num">04</span>
+      <p class="eyebrow">Experience</p>
+    </header>
+    <h2 id="experience-title" class="h2">Where I've worked and learned</h2>
+
+    <!-- Naujausia viršuje. Kopijuok vieną <li class="row"> bloką, kad pridėtum naują. -->
+    <ol class="rows" role="list">
+      <li class="row">
+        <span class="row-period">Aug – Oct 2026</span>
+        <div class="row-main">
+          <h3 class="row-title">Junior Customer Technical Support Specialist (Intern)</h3>
+          <p class="row-org">Telia Lietuva</p>
+        </div>
+        <p class="row-text">Worked alongside the troubleshooting team and built the AI assistant prototype described in Projects.</p>
+      </li>
+      <li class="row">
+        <span class="row-period">2025</span>
+        <div class="row-main">
+          <h3 class="row-title">Backend Intern</h3>
+          <p class="row-org">Wargaming</p>
+        </div>
+        <p class="row-text">A first look at backend work from the inside: command-line tools, APIs and request–response flows, and Git-based teamwork in an Agile setup.</p>
+      </li>
+      <li class="row">
+        <span class="row-period">2024 – present</span>
+        <div class="row-main">
+          <h3 class="row-title">Content creator</h3>
+          <p class="row-org">UGC and short-form ads</p>
+        </div>
+        <p class="row-text">Short ad videos and user-generated content for brands, including work for the US market.</p>
+      </li>
+      <li class="row">
+        <span class="row-period">2023 – present</span>
+        <div class="row-main">
+          <h3 class="row-title">Student Ambassador</h3>
+          <p class="row-org">VILNIUS TECH</p>
+        </div>
+        <p class="row-text">Present study programmes at schools and fairs and help applicants through enrolment.</p>
+      </li>
+      <li class="row">
+        <!-- [[TODO: patikrink laikotarpį]] -->
+        <span class="row-period">2023 – present</span>
+        <div class="row-main">
+          <h3 class="row-title">Marketing, Student Representation</h3>
+          <p class="row-org">VILNIUS TECH</p>
+        </div>
+        <p class="row-text">Marketing, sponsor outreach, social media and TikTok, and event communication.</p>
+      </li>
+      <li class="row">
+        <span class="row-period">Ongoing</span>
+        <div class="row-main">
+          <h3 class="row-title">Events and hackathons</h3>
+          <p class="row-org">HACK4Vilnius · AI Lithuania · tech conferences</p>
+        </div>
+        <p class="row-text">At HACK4Vilnius our team developed a project concept and presented it in the final pitch.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== 05 SKILLS ===== -->
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="num">05</span>
+      <p class="eyebrow">Skills</p>
+    </header>
+    <h2 id="skills-title" class="h2">What I work with</h2>
+    <div class="skills">
+      <div>
+        <!-- Čia tik tai, kas naudota realiame projekte (ir kur) -->
+        <h3 class="label">Used in real projects</h3>
+        <ul class="skill-list" role="list">
+          <li><span>Python</span><span class="skill-note">classification, LLM integration</span></li>
+          <li><span>scikit-learn style ML</span><span class="skill-note">TF-IDF, Logistic Regression, Linear SVC</span></li>
+          <li><span>Power Automate</span><span class="skill-note">Telia AI assistant</span></li>
+          <li><span>Microsoft Lists</span><span class="skill-note">Telia AI assistant</span></li>
+          <li><span>Copilot Studio</span><span class="skill-note">Telia AI assistant</span></li>
+          <li><span>HTML / CSS</span><span class="skill-note">this website</span></li>
+        </ul>
+      </div>
+      <div>
+        <!-- [[TODO: ar Git ir JavaScript perkelti į "Used in real projects"?]] -->
+        <h3 class="label">Studied</h3>
+        <ul class="chips" role="list">
+          <li>Machine Learning</li>
+          <li>Deep Learning</li>
+          <li>NLP</li>
+          <li>Computer Vision</li>
+          <li>Digital Image Processing</li>
+          <li>Distributed Systems</li>
+          <li>Docker and networking</li>
+          <li>Backend and APIs</li>
+          <li>Cloud Computing</li>
+          <li>Databases</li>
+          <li>Git</li>
+          <li>JavaScript</li>
+          <li>React, Node.js, MongoDB</li>
+          <li>C / C++</li>
+          <li>MATLAB</li>
+          <li>VHDL / FPGA</li>
+          <li>IoT</li>
+        </ul>
+
+        <h3 class="label label-spaced">Languages</h3>
+        <ul class="langs" role="list">
+          <li>Lithuanian <span class="skill-note">Native</span></li>
+          <li>English</li>          <!-- [[TODO: lygis, pvz. <span class="skill-note">C1</span>]] -->
+          <li>German <span class="skill-note">~A2</span></li>
+          <li>Spanish <span class="skill-note">A1</span></li>
+          <li>Russian</li>          <!-- [[TODO: lygis arba ištrink]] -->
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 BEYOND CODE (trys kortelės su nuotraukomis) ===== -->
+<section class="section" id="beyond" aria-labelledby="beyond-title">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="num">06</span>
+      <p class="eyebrow">Beyond code</p>
+    </header>
+    <div class="split split-tight">
+      <h2 id="beyond-title" class="h2">Taste, people and places</h2>
+      <p class="lead">The technical work is only half of it. The other half is taste, people and places, and that's what shapes what I build.</p>
+    </div>
+
+    <div class="beyond-grid">
+      <article class="beyond-card">
+        <figure class="photo" style="--ratio: 4 / 5">
+          <img src="images/6.jpeg" width="1290" height="833" style="--focus: 4% 50%"
+               alt="Black-and-white photo of makeup being applied in front of a mirror" loading="lazy" decoding="async">
+        </figure>
+        <p class="eyebrow">Makeup and aesthetics</p>
+        <h3 class="h4">Reading what suits a face</h3>
+        <p>I have a practical feel for makeup consulting: which colours work together, what suits a face, how light changes everything. My thesis tries to make that intuition explicit.</p>
+      </article>
+
+      <article class="beyond-card">
+        <figure class="photo" style="--ratio: 4 / 5">
+          <img src="images/RAM05150-Edit.jpg" width="1365" height="2048" style="--focus: 50% 60%"
+               alt="Silvija seated in an armchair by a window, in a black dress" loading="lazy" decoding="async">
+        </figure>
+        <p class="eyebrow">Content creation</p>
+        <h3 class="h4">UGC and short-form ads</h3>
+        <p>I make user-generated content and short ad videos for brands, including for the US market. It taught me how much a hook, a visual and a clear message decide whether a product gets noticed.</p>
+      </article>
+
+      <article class="beyond-card">
+        <figure class="photo" style="--ratio: 4 / 5">
+          <img src="images/5.jpeg" width="1536" height="2048" style="--focus: 50% 50%"
+               alt="Sunset over palm trees on the university campus in Alicante" loading="lazy" decoding="async">
+        </figure>
+        <p class="eyebrow">Erasmus · Alicante</p>
+        <h3 class="h4">Three months in Spain</h3>
+        <p>Studied Distributed Systems, Digital Image Processing, Operating Systems and Informatics Systems in Alicante, and started learning Spanish along the way.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07 CONTACT ===== -->
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="num">07</span>
+      <p class="eyebrow">Contact</p>
+    </header>
+    <div class="contact">
+      <div>
+        <h2 id="contact-title" class="h2 h2-xl">Let's talk</h2>
+        <p class="lead">I'm glad to hear from mentors, startup programmes, potential co-founders, and beauty or premium brands interested in working together.</p>
+        <dl class="contact-list">
+          <div><dt>Email</dt><dd><a href="mailto:bubnelytesilvija@gmail.com">bubnelytesilvija@gmail.com</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+37061470950">+370 614 70950</a></dd></div>
+          <div><dt>Based in</dt><dd>Vilnius, Lithuania</dd></div>
+          <div>
+            <dt>Elsewhere</dt>
+            <dd class="inline-links">
+              <a href="https://www.linkedin.com/in/silvija-bubnelyte" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://github.com/SilHackk" target="_blank" rel="noopener">GitHub</a>
+              <!-- [[TODO: Instagram — ar rodyti?]] -->
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Forma siunčia laiškus per Formspree -->
+      <form class="form" action="https://formspree.io/f/xeeydqad" method="POST">
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="f-topic">Topic</label>
+          <select id="f-topic" name="topic" required>
+            <option value="" selected disabled>Choose a topic</option>
+            <option>Mentorship or startup programme</option>
+            <option>Partnership or co-founding</option>
+            <option>Brand collaboration or UGC</option>
+            <option>Early access to the app</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-message">Message</label>
+          <textarea id="f-message" name="message" rows="5" required></textarea>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="consent" required>
+          <span>I agree that my details are used only to reply to this message.</span>
+        </label>
+        <button class="btn btn-solid" type="submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<button id="scrollToTopBtn" onclick="scrollToTop()" aria-label="Back to top">↑</button>
-
-<footer class="footer"> <!-- Poraštė su autorių teisių informacija ir kontaktų nuoroda -->
-  <div class="container">
-    <p>© <span id="year"></span> Silvija Būbnelytė · <a href="html/contact.html">Contact</a></p>
+<!-- ===== PORAŠTĖ ===== -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Silvija Būbnelytė</p>
+    <p>Vilnius, Lithuania</p>
+    <a href="#top">Back to top</a>
   </div>
 </footer>
 
-<script src="../js/functions.js" defer></script> <!-- Pagrindinis skriptas, kuris įkeliamas su "defer" atributu, kad jis būtų vykdomas po to, kai HTML yra visiškai įkeltas -->
+<script src="js/site.js" defer></script>
 </body>
 </html>

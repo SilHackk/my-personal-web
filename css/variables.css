@@ -1,18 +1,37 @@
-/* Šiame faile yra CSS kintamieji, kurie apibrėžia spalvų paletę ir kitus stiliaus elementus, 
-naudojamus visame projekte. 
-Kintamieji leidžia lengvai keisti dizainą ir palaikyti nuoseklumą visame svetainės stiliuje. */
-:root{
-  --bg:#0f172a;
-  --card:#111c33;
-  --text:#e5e7eb;
-  --muted:#b6c2d6;
-  --accent:#7c3aed;
-  --accent2:#22c55e;
-  --border: rgba(229,231,235,.15);
+/* variables.css: Nustatymai: spalvos, šriftai, tarpai, plotis. Daugumą dizaino keisk ČIA. */
 
-  --bg-light:#ffffff;
-  --card-light:#f6f7fb;
-  --text-light:#0b1220;
-  --muted-light:#4b5563;
-  --border-light: rgba(15, 23, 42, .12);
+/* 1. Nustatymai (keisk čia) ------------------------------------------------ */
+:root {
+  /* Spalvos */
+  --bg: #FAFAF8;        /* puslapio fonas, šiltai balta */
+  --surface: #FFFFFF;   /* kortelių fonas */
+  --ink: #0B0B0B;       /* tekstas ir juodos detalės */
+  --muted: #6E6E6A;     /* antrinis (pilkas) tekstas */
+  --hairline: #E4E3DF;  /* plonos 1px linijos */
+  --accent: #0B0B0B;    /* akcentas yra juoda, ne spalva */
+
+  /* Šriftai (jei keiti, pakeisk ir Google Fonts nuorodą index.html <head>) */
+  --serif: "Cormorant Garamond", "Times New Roman", serif;   /* antraštės */
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; /* tekstas */
+
+  /* Išdėstymas */
+  --wrap: 1120px;                          /* maksimalus turinio plotis */
+  --gutter: clamp(20px, 5vw, 40px);        /* tarpas nuo ekrano kraštų */
+  --section-gap: clamp(88px, 12vw, 152px); /* tarpas tarp sekcijų */
+  --measure: 68ch;                         /* maks. teksto eilutės ilgis */
+  --hero-photo-width: 420px;               /* hero nuotraukos plotis kompiuteryje */
+  --ease: cubic-bezier(.2, .6, .2, 1);     /* animacijų kreivė */
+
+  color-scheme: light;
+}
+
+/* Tamsus režimas: tekstas ir fonas tiesiog susikeičia, be naujų spalvų. */
+[data-theme="dark"] {
+  --bg: #0B0B0B;
+  --surface: #141413;
+  --ink: #FAFAF8;
+  --muted: #A3A39E;
+  --hairline: #2A2A28;
+  --accent: #FAFAF8;
+  color-scheme: dark;
 }

@@ -1,66 +1,46 @@
-# Portfolio website
+# silvijabu.com
 
-## Project
-Personal portfolio website created using HTML, CSS and JavaScript.
+Personal site of Silvija Būbnelytė: AI Systems student at VILNIUS TECH, building an explainable AI makeup consultant.
 
-## Features
-- Multi-page website
-- Navigation bar
-- Responsive design
-- Contact form
-- Dark/light mode
-- SEO optimization
-- Hero section
-- CSS Grid and Flexbox
+Plain static site: HTML, CSS and JavaScript, no build step. GitHub Pages serves `index.html` from the `main` branch.
 
-## How to run
-Download files and open index.html in a browser.
+## Files
 
-## Šis projektas yra pilnai veikianti MERN (MongoDB, Express, React, Node.js) web aplikacija.
+```
+index.html        all page content (texts, images, sections)
+css/variables.css colours, fonts, spacing (start here)
+css/base.css      shared styles, typography, buttons, photo frames
+css/header.css    top menu
+css/hero.css      first screen
+css/sections.css  all page sections
+css/form.css      contact form
+css/footer.css    footer
+css/responsive.css mobile and tablet
+js/site.js        dark mode, mobile menu, subtle animations
+images/           photos (.jpg / .jpeg / .png / .webp)
+favicon.svg       browser tab icon
+html/             redirects from old page URLs to sections of index.html
+client/, server/  separate MERN course project (contact messages CRUD)
+```
 
-Sistema leidžia:
-- Siųsti kontaktines žinutes per formą
-- Saugo duomenis MongoDB Atlas duomenų bazėje
-- Atlikti CRUD operacijas per React aplikaciją
+## Kaip redaguoti
 
-## Technologies
-- MongoDB Atlas
-- Express.js
-- React (Vite)
-- Node.js
-- Mongoose
-- Axios / Fetch
+- **Tekstas:** `index.html`. Sekcijos pažymėtos komentarais `<!-- ===== PAVADINIMAS ===== -->`.
+- **Nuotrauka:** įmesk failą į `images/` ir pakeisk `src="images/..."`.
+- **Nuotraukos pozicija:** `style="--focus: 50% 20%"` ant `<img>` (X kairė→dešinė, Y viršus→apačia).
+- **Nuotraukos proporcija:** `style="--ratio: 4 / 5"` ant `<figure class="photo">`.
+- **Spalvos, šriftai, tarpai:** `css/variables.css`. Kitos dizaino dalys yra atskiruose `css/` failuose (žr. sąrašą viršuje).
+- Atviri klausimai pažymėti `[[TODO: ...]]` komentaruose `index.html`.
 
-## Setup
+Peržiūra lokaliai: atidaryk `index.html` naršyklėje arba paleisk `python -m http.server 8000` ir eik į http://localhost:8000.
 
-1. Clone repository
-2. Install dependencies:
+Patarimas: didelės nuotraukos lėtina puslapį. Prieš įkeliant verta jas sumažinti iki ~1600 px ilgesnės kraštinės (pvz., per squoosh.app).
 
-Server:
-cd server
-npm install
+## MERN course project (client/, server/)
 
-Client:
-cd client
-npm install
+A React (Vite) + Express + MongoDB Atlas app for creating, reading, updating and deleting contact messages.
 
-3. Create .env file in server:
-MONGO_URI=your_mongodb_connection
-PORT=5000
-
-4. Run backend:
-npm run dev
-
-5. Run frontend:
-cd client
-npm run dev
-
-## Features
-
-- Create – sukurti naują įrašą
-- Read – peržiūrėti visus įrašus
-- Update – redaguoti įrašą
-- Delete – ištrinti įrašą
-
-## Author
-Silvija Būbnelytė
+```bash
+cd server && npm install && npm run dev      # needs server/.env: MONGO_URI=..., PORT=5000
+cd client && npm install && npm run dev
+```
