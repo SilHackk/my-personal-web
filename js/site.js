@@ -1,6 +1,16 @@
-// site.js: small, dependency-free enhancements. The page works without it.
+// site.js: nedideli patobulinimai. Puslapis veikia ir be šio failo.
+//   - tamsaus / šviesaus režimo jungiklis (pasirinkimas išsaugomas)
+//   - mobilus meniu
+//   - aktyvi meniu nuoroda pagal tai, kurią sekciją matai
+//   - "Ask about early access" iš karto parenka formos temą
+//   - švelnus sekcijų atsiradimas slenkant
+//   - einamieji metai poraštėje
 (function () {
   const root = document.documentElement;
+
+  // --- Current year in the footer -------------------------------------------
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   // --- Theme toggle (light is default; choice is remembered) ---------------
   const themeBtn = document.querySelector(".theme-toggle");

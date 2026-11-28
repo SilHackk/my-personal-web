@@ -1,32 +1,44 @@
 /* ==========================================================================
-   silvijabu.com: "quiet luxury" design system
-   Light warm-white background, black focused details, lots of air.
-   Sections: 1 tokens · 2 base · 3 type · 4 layout · 5 header · 6 hero
-             7 sections · 8 form · 9 footer · 10 motion · 11 responsive
+   silvijabu.com: "quiet luxury" dizainas
+   Šviesus šiltai baltas fonas, juodos detalės, daug oro.
+
+   Skiltys: 1 Nustatymai · 2 Pagrindas · 3 Tipografija · 4 Išdėstymas
+            5 Antraštė · 6 Hero · 7 Sekcijos · 8 Forma · 9 Poraštė
+            10 Animacijos · 11 Mobili versija
+
+   GREITI PAKEITIMAI
+   - Spalvos, šriftai, tarpai, plotis: skiltis 1 (žemiau).
+   - Nuotraukų dydis / proporcija / pozicija: skiltis "Nuotraukos" (4),
+     arba tiesiai index.html su style="--ratio: ..." ir style="--focus: ...".
+   - Mobilus vaizdas: skiltis 11 (apačioje).
    ========================================================================== */
 
-/* 1. Tokens ---------------------------------------------------------------- */
+/* 1. Nustatymai (keisk čia) ------------------------------------------------ */
 :root {
-  --bg: #FAFAF8;        /* page background, warm white */
-  --surface: #FFFFFF;   /* cards */
-  --ink: #0B0B0B;       /* text and black details */
-  --muted: #6E6E6A;     /* secondary text */
-  --hairline: #E4E3DF;  /* 1px lines and borders */
-  --accent: #0B0B0B;    /* the accent is black, not a colour */
+  /* Spalvos */
+  --bg: #FAFAF8;        /* puslapio fonas, šiltai balta */
+  --surface: #FFFFFF;   /* kortelių fonas */
+  --ink: #0B0B0B;       /* tekstas ir juodos detalės */
+  --muted: #6E6E6A;     /* antrinis (pilkas) tekstas */
+  --hairline: #E4E3DF;  /* plonos 1px linijos */
+  --accent: #0B0B0B;    /* akcentas yra juoda, ne spalva */
 
-  --serif: "Cormorant Garamond", "Times New Roman", serif;
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Šriftai (jei keiti, pakeisk ir Google Fonts nuorodą index.html <head>) */
+  --serif: "Cormorant Garamond", "Times New Roman", serif;   /* antraštės */
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; /* tekstas */
 
-  --wrap: 1120px;
-  --gutter: clamp(20px, 5vw, 40px);
-  --section-gap: clamp(88px, 12vw, 152px);
-  --measure: 68ch;
-  --ease: cubic-bezier(.2, .6, .2, 1);
+  /* Išdėstymas */
+  --wrap: 1120px;                          /* maksimalus turinio plotis */
+  --gutter: clamp(20px, 5vw, 40px);        /* tarpas nuo ekrano kraštų */
+  --section-gap: clamp(88px, 12vw, 152px); /* tarpas tarp sekcijų */
+  --measure: 68ch;                         /* maks. teksto eilutės ilgis */
+  --hero-photo-width: 420px;               /* hero nuotraukos plotis kompiuteryje */
+  --ease: cubic-bezier(.2, .6, .2, 1);     /* animacijų kreivė */
 
   color-scheme: light;
 }
 
-/* Dark mode: ink and background simply swap. No new colours. */
+/* Tamsus režimas: tekstas ir fonas tiesiog susikeičia, be naujų spalvų. */
 [data-theme="dark"] {
   --bg: #0B0B0B;
   --surface: #141413;
@@ -37,7 +49,7 @@
   color-scheme: dark;
 }
 
-/* 2. Base ------------------------------------------------------------------ */
+/* 2. Pagrindas ------------------------------------------------------------------ */
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
@@ -69,7 +81,7 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
 }
 .skip-link:focus { top: 16px; }
 
-/* 3. Typography ------------------------------------------------------------ */
+/* 3. Tipografija ------------------------------------------------------------ */
 .display, .h2, .h3, .h4, .wordmark {
   font-family: var(--serif);
   font-weight: 400;
@@ -114,7 +126,7 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
 
 p { margin: 0; }
 
-/* 4. Layout ---------------------------------------------------------------- */
+/* 4. Išdėstymas ---------------------------------------------------------------- */
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
 
 .section { padding-top: var(--section-gap); }
@@ -133,6 +145,22 @@ p { margin: 0; }
   align-items: start;
 }
 .split-tight { align-items: end; margin-bottom: 56px; }
+
+/* Nuotraukos
+   <figure class="photo" style="--ratio: 4 / 5">   -> rėmelio proporcija
+   <img style="--focus: 50% 20%">                   -> kuri nuotraukos dalis matosi
+   Nuotrauka visada užpildo rėmelį ir apkarpoma pagal --focus. */
+.photo {
+  margin: 0;
+  aspect-ratio: var(--ratio, 4 / 5);
+  overflow: hidden;
+  background: var(--hairline);
+}
+.photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+}
 
 /* Buttons */
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
@@ -166,7 +194,7 @@ p { margin: 0; }
   font-size: .625rem; vertical-align: middle;
 }
 
-/* 5. Header ---------------------------------------------------------------- */
+/* 5. Antraštė ---------------------------------------------------------------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
@@ -214,16 +242,14 @@ p { margin: 0; }
 .hero { padding: clamp(56px, 9vw, 120px) 0 0; }
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr minmax(280px, 420px);
+  grid-template-columns: 1fr minmax(280px, var(--hero-photo-width));
   gap: clamp(40px, 7vw, 112px);
   align-items: end;
 }
 .hero-text .eyebrow { margin-bottom: 28px; }
 .hero-text .lead { margin-top: 28px; }
-.hero-figure { margin: 0; aspect-ratio: 4 / 5; background: var(--hairline); }
-.hero-figure img { width: 100%; height: 100%; object-fit: cover; }
 
-/* 7. Sections -------------------------------------------------------------- */
+/* 7. Sekcijos -------------------------------------------------------------- */
 
 /* Now building */
 .status { display: flex; align-items: center; gap: 10px; margin-top: 24px; font-size: .875rem; }
@@ -338,8 +364,8 @@ p { margin: 0; }
 
 /* Beyond code */
 .beyond-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 40px); }
-.beyond-card figure { margin: 0 0 22px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--hairline); }
-.beyond-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s var(--ease); }
+.beyond-card .photo { margin-bottom: 22px; }
+.beyond-card img { transition: transform .3s var(--ease); }
 .beyond-card:hover img { transform: scale(1.02); }
 .beyond-card .h4 { margin: 10px 0 12px; }
 .beyond-card p:last-child { color: var(--muted); font-size: .9375rem; }
@@ -357,7 +383,7 @@ p { margin: 0; }
 .contact-list a:hover { text-decoration: underline; }
 .inline-links { display: flex; gap: 20px; }
 
-/* 8. Form ------------------------------------------------------------------ */
+/* 8. Forma ------------------------------------------------------------------ */
 .form { display: grid; gap: 22px; align-content: start; }
 .field { display: grid; gap: 8px; }
 .field label { font-size: .75rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
@@ -384,7 +410,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: 
 .check input { width: 16px; height: 16px; margin: 3px 0 0; accent-color: var(--ink); flex: none; }
 .form .btn { justify-self: start; margin-top: 8px; }
 
-/* 9. Footer ---------------------------------------------------------------- */
+/* 9. Poraštė ---------------------------------------------------------------- */
 .site-footer { margin-top: var(--section-gap); border-top: 1px solid var(--hairline); }
 .footer-inner {
   display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
@@ -394,7 +420,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: 
 .footer-inner a { text-decoration: none; }
 .footer-inner a:hover { color: var(--ink); }
 
-/* 10. Motion: subtle fade-in, only when JS runs and motion is allowed ------ */
+/* 10. Animacijos: švelnus atsiradimas (išjungiama, jei sistema prašo mažiau judesio) ------ */
 @media (prefers-reduced-motion: no-preference) {
   .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
   .js .reveal.is-visible { opacity: 1; transform: none; }
@@ -404,7 +430,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: 
   *, *::before, *::after { transition-duration: 0s !important; }
 }
 
-/* 11. Responsive ----------------------------------------------------------- */
+/* 11. Mobili versija ----------------------------------------------------------- */
 @media (max-width: 960px) {
   .nav { gap: 20px; }
   .featured-body, .split, .skills, .contact { grid-template-columns: 1fr; }
@@ -434,7 +460,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: 
   .principles, .beyond-grid { grid-template-columns: 1fr; }
   .principles li, .principles li + li { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--hairline); }
   .beyond-grid { gap: 56px; }
-  .beyond-card figure { max-width: 480px; }
+  .beyond-card .photo { max-width: 480px; }
 
   .project-grid { grid-template-columns: 1fr; }
   .project, .project:nth-child(even) { padding: 28px 0; border-left: 0; }

@@ -2,44 +2,32 @@
 
 Personal site of Silvija Būbnelytė: AI Systems student at VILNIUS TECH, building an explainable AI makeup consultant.
 
-Static, single-page site. GitHub Pages serves `index.html` from the `main` branch.
+Plain static site: HTML, CSS and JavaScript, no build step. GitHub Pages serves `index.html` from the `main` branch.
 
-## Editing texts
-
-All texts live in `content/`. Never edit `index.html` by hand, because it is generated.
-
-| File | Section |
-| --- | --- |
-| `content/site.yml` | Hero, Now building, The product, Contact |
-| `content/thesis-log.yml` | Progress log (newest entry on top) |
-| `content/projects.yml` | Projects |
-| `content/experience.yml` | Experience |
-| `content/skills.yml` | Skills ("Used in real projects" / "Studied") and languages |
-| `content/beyond.yml` | Beyond code |
-
-Lines starting with `#` in the YAML files are notes, not shown on the site. Open questions are marked `[[TODO: ...]]`.
-
-## Building
-
-```bash
-pip install -r requirements.txt   # once
-python build.py                   # renders index.html, lists TODOs, checks links
-python build.py --images          # also regenerates optimised images in images/web/
-python -m http.server 8000        # preview at http://localhost:8000
-```
-
-## Structure
+## Files
 
 ```
-content/            texts (YAML)
-templates/          page layout (Jinja2)
-css/site.css        design system ("quiet luxury": tokens at the top)
-js/site.js          theme toggle, mobile menu, subtle scroll fade-in
-images/web/         optimised WebP images (generated from images/)
-html/               redirects from old page URLs to sections of the new page
-build.py            build script
-client/, server/    separate MERN course project (contact messages CRUD)
+index.html        all page content (texts, images, sections)
+css/site.css      design: colours, fonts, spacing, layout
+js/site.js        dark mode, mobile menu, subtle animations
+images/           photos (.jpg / .jpeg / .png / .webp)
+favicon.svg       browser tab icon
+html/             redirects from old page URLs to sections of index.html
+client/, server/  separate MERN course project (contact messages CRUD)
 ```
+
+## Kaip redaguoti
+
+- **Tekstas:** `index.html`. Sekcijos pažymėtos komentarais `<!-- ===== PAVADINIMAS ===== -->`.
+- **Nuotrauka:** įmesk failą į `images/` ir pakeisk `src="images/..."`.
+- **Nuotraukos pozicija:** `style="--focus: 50% 20%"` ant `<img>` (X kairė→dešinė, Y viršus→apačia).
+- **Nuotraukos proporcija:** `style="--ratio: 4 / 5"` ant `<figure class="photo">`.
+- **Spalvos, šriftai, tarpai:** `css/site.css` viršuje, skiltis „1. Nustatymai“.
+- Atviri klausimai pažymėti `[[TODO: ...]]` komentaruose `index.html`.
+
+Peržiūra lokaliai: atidaryk `index.html` naršyklėje arba paleisk `python -m http.server 8000` ir eik į http://localhost:8000.
+
+Patarimas: didelės nuotraukos lėtina puslapį. Prieš įkeliant verta jas sumažinti iki ~1600 px ilgesnės kraštinės (pvz., per squoosh.app).
 
 ## MERN course project (client/, server/)
 
