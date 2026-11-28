@@ -1,0 +1,95 @@
+# ---------------------------------------------------------------
+# site.yml — main texts of silvijabu.com
+# Edit the text here, then run:  python build.py
+# Lines starting with "#" are notes for Silvija and are NOT shown on the site.
+# ---------------------------------------------------------------
+
+meta:
+  title: "Silvija Būbnelytė · AI × Beauty"
+  description: "Silvija Būbnelytė is an Artificial Intelligence Systems student at VILNIUS TECH building an explainable AI makeup consultant."
+  url: "https://silvijabu.com/"
+  og_image: "images/web/og.jpg"
+
+hero:
+  eyebrow: "VILNIUS TECH · Artificial Intelligence Systems"
+  name: "Silvija Būbnelytė"
+  # Two options from apie-mane.md; the second one:
+  # "Where AI meets aesthetics: I build AI products people actually enjoy using."
+  tagline: "AI systems student building explainable beauty tech."
+  intro: >-
+    I'm a fourth-year Artificial Intelligence Systems student in Vilnius.
+    My work sits where technology meets aesthetics: I'm building an AI makeup
+    consultant that explains its recommendations, not just makes them.
+  image: "images/web/portrait"
+  image_alt: "Silvija Būbnelytė standing by a grand piano in a bright room, wearing a black and cream outfit"
+  buttons:
+    - label: "Projects"
+      href: "#projects"
+      style: "solid"
+    - label: "Contact"
+      href: "#contact"
+      style: "outline"
+
+thesis:
+  label: "Now building · Bachelor's thesis"
+  status: "In progress"
+  title: "An AI makeup consultant that explains itself"
+  problem: >-
+    Most people don't know which colours, products or techniques suit them.
+    A generic product list doesn't build trust; personal advice with a clear
+    reason behind it does.
+  approach: >-
+    Locate facial landmarks and regions (MediaPipe and similar tools), then
+    compare rule-based recommendations with a machine-learning approach.
+    Every suggestion comes with a short explanation of why it was made.
+  principles:
+    - title: "Consent first"
+      text: "Photos are analysed only with the user's clear permission."
+    - title: "Estimates, not truths"
+      text: "A skin tone read from a photo depends on light and camera. The user can always correct it."
+    - title: "Honest about limits"
+      text: "Where the system may be biased is evaluated and stated openly."
+  # [[TODO: ką iš pilotinio kodo galima rodyti viešai (ekrano nuotrauka, schema)?]]
+  # Thesis results/numbers are published only after Silvija confirms them.
+
+product:
+  label: "The product"
+  title: "From thesis to product"
+  text: >-
+    The thesis prototype is the starting point for a consumer app. Upload a
+    photo, describe the look you want, your budget and what's already in your
+    bag, and get makeup suggestions with the reasoning behind them.
+  steps:
+    - "Upload a photo"
+    - "Describe the look and budget"
+    - "Get explained suggestions"
+  status: "In development, not public yet. The app will live on its own site."
+  # [[TODO: kai bus atskiras domenas / demo, įrašyk nuorodą čia]]
+  link: ""
+  link_label: "Visit the app"
+  cta_label: "Ask about early access"
+
+contact:
+  label: "Contact"
+  title: "Let's talk"
+  text: >-
+    I'm glad to hear from mentors, startup programmes, potential co-founders,
+    and beauty or premium brands interested in working together.
+  email: "bubnelytesilvija@gmail.com"
+  phone: "+370 614 70950"
+  phone_href: "tel:+37061470950"
+  location: "Vilnius, Lithuania"
+  links:
+    - label: "LinkedIn"
+      href: "https://www.linkedin.com/in/silvija-bubnelyte"
+    - label: "GitHub"
+      href: "https://github.com/SilHackk"
+    # [[TODO: Instagram — ar rodyti? Jei taip, pridėk čia]]
+  form:
+    action: "https://formspree.io/f/xeeydqad"
+    topics:
+      - "Mentorship or startup programme"
+      - "Partnership or co-founding"
+      - "Brand collaboration or UGC"
+      - "Early access to the app"
+      - "Something else"

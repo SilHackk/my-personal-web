@@ -1,0 +1,25 @@
+# ---------------------------------------------------------------
+# thesis-log.yml — progress log shown in the "Now building" section.
+# Add new entries at the TOP. Keep each entry to one or two sentences,
+# in your own words (never copy thesis text: plagiarism check).
+#
+# status:  done  -> finished step
+#          now   -> what you're working on right now
+#          next  -> planned step
+# ---------------------------------------------------------------
+
+- date: "Next"
+  status: "next"
+  title: "First small experiment"
+  text: "Run the pipeline on 10–20 openly licensed face images and compare simple recommendation rules against a few agreed evaluation criteria."
+
+- date: "Nov 2026"
+  status: "now"
+  title: "Pilot code started"
+  # [[TODO: patikslink, ką tiksliai daro pilotinis kodas]]
+  text: "Early prototype work on the face-analysis part of the system."
+
+- date: "Nov 2026"
+  status: "done"
+  title: "Direction set"
+  text: "Chose explainable, personalised makeup recommendations as the thesis direction."

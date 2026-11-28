@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------
+# skills.yml — two groups only.
+# "used": things applied in a real project (with where).
+# "studied": coursework, course projects or self-study.
+# Nothing moves from "studied" to "used" without Silvija confirming it.
+# ---------------------------------------------------------------
+
+used:
+  - name: "Python"
+    note: "classification, LLM integration"
+  - name: "scikit-learn style ML"
+    note: "TF-IDF, Logistic Regression, Linear SVC"
+  - name: "Power Automate"
+    note: "Telia AI assistant"
+  - name: "Microsoft Lists"
+    note: "Telia AI assistant"
+  - name: "Copilot Studio"
+    note: "Telia AI assistant"
+  - name: "HTML / CSS"
+    note: "this website"
+  # [[TODO: ar Git ir JavaScript perkelti į "used"? Dabar jie "studied"]]
+
+studied:
+  - "Machine Learning"
+  - "Deep Learning"
+  - "NLP"
+  - "Computer Vision"
+  - "Digital Image Processing"
+  - "Distributed Systems"
+  - "Docker and networking"
+  - "Backend and APIs"
+  - "Cloud Computing"
+  - "Databases"
+  - "Git"
+  - "JavaScript"
+  - "React, Node.js, MongoDB"
+  - "C / C++"
+  - "MATLAB"
+  - "VHDL / FPGA"
+  - "IoT"
+
+languages:
+  - name: "Lithuanian"
+    level: "Native"
+  - name: "English"
+    level: ""         # [[TODO: lygis (pvz., C1)?]]
+  - name: "German"
+    level: "~A2"
+  - name: "Spanish"
+    level: "A1"
+  - name: "Russian"
+    level: ""         # [[TODO: lygis? arba ištrink eilutę]]

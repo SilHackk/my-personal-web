@@ -1,66 +1,51 @@
-# Portfolio website
+# silvijabu.com
 
-## Project
-Personal portfolio website created using HTML, CSS and JavaScript.
+Personal site of Silvija Būbnelytė: AI Systems student at VILNIUS TECH, building an explainable AI makeup consultant.
 
-## Features
-- Multi-page website
-- Navigation bar
-- Responsive design
-- Contact form
-- Dark/light mode
-- SEO optimization
-- Hero section
-- CSS Grid and Flexbox
+Static, single-page site. GitHub Pages serves `index.html` from the `main` branch.
 
-## How to run
-Download files and open index.html in a browser.
+## Editing texts
 
-## Šis projektas yra pilnai veikianti MERN (MongoDB, Express, React, Node.js) web aplikacija.
+All texts live in `content/`. Never edit `index.html` by hand, because it is generated.
 
-Sistema leidžia:
-- Siųsti kontaktines žinutes per formą
-- Saugo duomenis MongoDB Atlas duomenų bazėje
-- Atlikti CRUD operacijas per React aplikaciją
+| File | Section |
+| --- | --- |
+| `content/site.yml` | Hero, Now building, The product, Contact |
+| `content/thesis-log.yml` | Progress log (newest entry on top) |
+| `content/projects.yml` | Projects |
+| `content/experience.yml` | Experience |
+| `content/skills.yml` | Skills ("Used in real projects" / "Studied") and languages |
+| `content/beyond.yml` | Beyond code |
 
-## Technologies
-- MongoDB Atlas
-- Express.js
-- React (Vite)
-- Node.js
-- Mongoose
-- Axios / Fetch
+Lines starting with `#` in the YAML files are notes, not shown on the site. Open questions are marked `[[TODO: ...]]`.
 
-## Setup
+## Building
 
-1. Clone repository
-2. Install dependencies:
+```bash
+pip install -r requirements.txt   # once
+python build.py                   # renders index.html, lists TODOs, checks links
+python build.py --images          # also regenerates optimised images in images/web/
+python -m http.server 8000        # preview at http://localhost:8000
+```
 
-Server:
-cd server
-npm install
+## Structure
 
-Client:
-cd client
-npm install
+```
+content/            texts (YAML)
+templates/          page layout (Jinja2)
+css/site.css        design system ("quiet luxury": tokens at the top)
+js/site.js          theme toggle, mobile menu, subtle scroll fade-in
+images/web/         optimised WebP images (generated from images/)
+html/               redirects from old page URLs to sections of the new page
+build.py            build script
+client/, server/    separate MERN course project (contact messages CRUD)
+```
 
-3. Create .env file in server:
-MONGO_URI=your_mongodb_connection
-PORT=5000
+## MERN course project (client/, server/)
 
-4. Run backend:
-npm run dev
+A React (Vite) + Express + MongoDB Atlas app for creating, reading, updating and deleting contact messages.
 
-5. Run frontend:
-cd client
-npm run dev
-
-## Features
-
-- Create – sukurti naują įrašą
-- Read – peržiūrėti visus įrašus
-- Update – redaguoti įrašą
-- Delete – ištrinti įrašą
-
-## Author
-Silvija Būbnelytė
+```bash
+cd server && npm install && npm run dev      # needs server/.env: MONGO_URI=..., PORT=5000
+cd client && npm install && npm run dev
+```

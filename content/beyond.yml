@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------
+# beyond.yml — "Beyond code" section (three cards with photos).
+# image: path without extension; build.py creates the .webp files.
+# ---------------------------------------------------------------
+
+intro: >-
+  The technical work is only half of it. The other half is taste, people and
+  places, and that's what shapes what I build.
+
+items:
+  - label: "Makeup and aesthetics"
+    title: "Reading what suits a face"
+    text: >-
+      I have a practical feel for makeup consulting: which colours work
+      together, what suits a face, how light changes everything. My thesis
+      tries to make that intuition explicit.
+    image: "images/web/makeup"
+    image_alt: "Black-and-white photo of makeup being applied in front of a mirror"
+
+  - label: "Content creation"
+    title: "UGC and short-form ads"
+    text: >-
+      I make user-generated content and short ad videos for brands, including
+      for the US market. It taught me how much a hook, a visual and a clear
+      message decide whether a product gets noticed.
+    image: "images/web/content"
+    image_alt: "Silvija seated in an armchair by a window, in a black dress"
+
+  - label: "Erasmus · Alicante"
+    title: "Three months in Spain"
+    text: >-
+      Studied Distributed Systems, Digital Image Processing, Operating Systems
+      and Informatics Systems in Alicante, and started learning Spanish along
+      the way.
+    image: "images/web/alicante"
+    image_alt: "Sunset over palm trees on the university campus in Alicante"

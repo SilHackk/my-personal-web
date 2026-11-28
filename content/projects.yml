@@ -1,0 +1,65 @@
+# ---------------------------------------------------------------
+# projects.yml — "Projects" section.
+# The first project with "featured: true" is shown large; the rest form a grid.
+# Telia: high level only. No internal messages, system names, procedures,
+# screenshots or customer data.
+# ---------------------------------------------------------------
+
+- title: "AI assistant for technical support"
+  org: "Telia Lietuva"
+  period: "Aug – Oct 2026"
+  kind: "Internship project"
+  featured: true
+  problem: "Engineers kept asking similar questions across Teams channels, and the same answers were given by hand again and again."
+  did: >-
+    Collected and structured more than 1,000 messages from three channels and
+    analysed about 100 of them in detail with my supervisor. Built a category
+    scheme for recurring issues, then tested two routes: a Copilot Studio agent
+    and a Python classifier combined with an LLM.
+  flow:
+    - "Teams"
+    - "Power Automate"
+    - "Microsoft Lists / OneDrive"
+    - "Python classifier / LLM"
+    - "Reply in Teams"
+  methods:
+    - "TF-IDF + Logistic Regression"
+    - "Linear SVC"
+    - "Cross-validation"
+    - "F1 score"
+  learned: >-
+    How much data quality and rare classes shape the results, what real
+    integration work involves, and how access rights inside an organisation
+    decide what is possible.
+  # [[TODO: vadovo įvertinimas 10 — ar rodyti viešai? Jei taip, pridėk eilutę čia]]
+
+- title: "Virtual teacher"
+  org: "VILNIUS TECH"
+  period: ""
+  kind: "University team project"
+  text: "Turning course material into a digital teacher: virtual avatars, generated lessons and quizzes, and image extraction from PDFs."
+  # [[TODO: mano dalis projekte — įrašyk čia, kai patikslinsi]]
+  tags: ["Generative AI", "Team project"]
+
+- title: "daugiameciaiaugalai.lt"
+  org: "Family project"
+  period: ""
+  kind: "Website"
+  text: "A website for a family business growing perennial plants."
+  # [[TODO: ką tiksliai dariau (dizainas, turinys, platforma?)]]
+  link: "https://daugiameciaiaugalai.lt"
+  tags: ["Web"]
+
+- title: "EV charging system"
+  org: "Universidad de Alicante · Erasmus"
+  period: "2025"
+  kind: "Distributed Systems course"
+  text: "An EV charging management system built from separate services that talk over a network. The real value for me was understanding how networked components communicate and how Docker packages and runs them."
+  tags: ["Distributed systems", "Networking", "Docker"]
+
+- title: "Finance tracker"
+  org: "Personal project"
+  period: "2024"
+  kind: "Python"
+  text: "A simple income and expense tracker with basic charts, written to practise object-oriented design in Python."
+  tags: ["Python", "OOP"]
