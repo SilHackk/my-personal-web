@@ -1,0 +1,156 @@
+/* base.css: Pagrindas: bendri stiliai, tipografija, išdėstymas, nuotraukų rėmeliai, mygtukai, žymos, animacijos. */
+
+/* 2. Pagrindas ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+
+::selection { background: var(--ink); color: var(--bg); }
+
+/* :where() keeps this reset at zero specificity, so component margins below win. */
+:where(ul[role="list"], ol[role="list"]) { list-style: none; margin: 0; padding: 0; }
+
+.skip-link {
+  position: absolute; left: 16px; top: -100px; z-index: 100;
+  padding: 10px 16px; background: var(--ink); color: var(--bg);
+  text-decoration: none; font-size: .875rem;
+}
+.skip-link:focus { top: 16px; }
+
+/* 3. Tipografija ------------------------------------------------------------ */
+.display, .h2, .h3, .h4, .wordmark {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  margin: 0;
+}
+.display, .h2, .h3, .tagline { text-wrap: balance; }
+.display { font-size: clamp(3rem, 7.2vw, 5.75rem); font-weight: 300; }
+.h2      { font-size: clamp(2.1rem, 4.2vw, 3.25rem); font-weight: 300; max-width: 18ch; }
+.h2-xl   { font-size: clamp(2.75rem, 6vw, 4.5rem); }
+.h3      { font-size: clamp(1.75rem, 3vw, 2.4rem); }
+.h4      { font-size: 1.6rem; line-height: 1.15; }
+
+/* Small uppercase labels */
+.eyebrow, .label, .meta, .num, .tag, .row-period, .timeline-date, .step-num, .contact-list dt {
+  font-family: var(--sans);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+.label { margin: 0 0 10px; }
+.label-spaced { margin-top: 40px; }
+
+.tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  line-height: 1.3;
+  margin: 18px 0 0;
+}
+
+.lead { font-size: 1.0625rem; color: var(--muted); max-width: 52ch; margin: 0; }
+
+.prose { max-width: var(--measure); }
+.prose p { margin: 0 0 28px; }
+.prose p:last-child { margin-bottom: 0; }
+
+p { margin: 0; }
+
+/* 4. Išdėstymas ---------------------------------------------------------------- */
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+.section { padding-top: var(--section-gap); }
+
+.section-head {
+  display: flex; align-items: baseline; gap: 18px;
+  padding-top: 18px; margin-bottom: 40px;
+  border-top: 1px solid var(--ink);
+}
+.num { color: var(--ink); }
+
+.split {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.split-tight { align-items: end; margin-bottom: 56px; }
+
+/* Nuotraukos
+   <figure class="photo" style="--ratio: 4 / 5">   -> rėmelio proporcija
+   <img style="--focus: 50% 20%">                   -> kuri nuotraukos dalis matosi
+   Nuotrauka visada užpildo rėmelį ir apkarpoma pagal --focus. */
+.photo {
+  margin: 0;
+  aspect-ratio: var(--ratio, 4 / 5);
+  overflow: hidden;
+  background: var(--hairline);
+}
+.photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+}
+
+/* Buttons */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 28px;
+  font: 500 .8125rem/1 var(--sans);
+  letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
+  border: 1px solid var(--ink); border-radius: 0;
+  cursor: pointer;
+  transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+.btn-solid { background: var(--ink); color: var(--bg); }
+.btn-solid:hover { background: transparent; color: var(--ink); }
+.btn-outline { background: transparent; color: var(--ink); }
+.btn-outline:hover { background: var(--ink); color: var(--bg); }
+
+/* Chips (skill / tag lists) */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li {
+  padding: 6px 12px;
+  border: 1px solid var(--hairline);
+  font-size: .8125rem; line-height: 1.4;
+}
+.chips-sm li { padding: 4px 10px; font-size: .75rem; color: var(--muted); }
+
+.tag {
+  display: inline-block; margin-left: 8px; padding: 2px 8px;
+  border: 1px solid var(--ink); color: var(--ink);
+  font-size: .625rem; vertical-align: middle;
+}
+
+/* 10. Animacijos: švelnus atsiradimas (išjungiama, jei sistema prašo mažiau judesio) ------ */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; }
+}

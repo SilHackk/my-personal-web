@@ -8,7 +8,14 @@ Plain static site: HTML, CSS and JavaScript, no build step. GitHub Pages serves 
 
 ```
 index.html        all page content (texts, images, sections)
-css/site.css      design: colours, fonts, spacing, layout
+css/variables.css colours, fonts, spacing (start here)
+css/base.css      shared styles, typography, buttons, photo frames
+css/header.css    top menu
+css/hero.css      first screen
+css/sections.css  all page sections
+css/form.css      contact form
+css/footer.css    footer
+css/responsive.css mobile and tablet
 js/site.js        dark mode, mobile menu, subtle animations
 images/           photos (.jpg / .jpeg / .png / .webp)
 favicon.svg       browser tab icon
@@ -22,7 +29,7 @@ client/, server/  separate MERN course project (contact messages CRUD)
 - **Nuotrauka:** įmesk failą į `images/` ir pakeisk `src="images/..."`.
 - **Nuotraukos pozicija:** `style="--focus: 50% 20%"` ant `<img>` (X kairė→dešinė, Y viršus→apačia).
 - **Nuotraukos proporcija:** `style="--ratio: 4 / 5"` ant `<figure class="photo">`.
-- **Spalvos, šriftai, tarpai:** `css/site.css` viršuje, skiltis „1. Nustatymai“.
+- **Spalvos, šriftai, tarpai:** `css/variables.css`. Kitos dizaino dalys yra atskiruose `css/` failuose (žr. sąrašą viršuje).
 - Atviri klausimai pažymėti `[[TODO: ...]]` komentaruose `index.html`.
 
 Peržiūra lokaliai: atidaryk `index.html` naršyklėje arba paleisk `python -m http.server 8000` ir eik į http://localhost:8000.

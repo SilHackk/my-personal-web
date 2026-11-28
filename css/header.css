@@ -1,0 +1,45 @@
+/* header.css: Antraštė: viršutinis meniu, vardas, tamsaus režimo ir mobilaus meniu mygtukai. */
+
+/* 5. Antraštė ---------------------------------------------------------------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(140%) blur(12px);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  border-bottom: 1px solid var(--hairline);
+}
+.header-inner { display: flex; align-items: center; gap: 32px; height: 68px; }
+
+.wordmark { font-size: 1.375rem; text-decoration: none; white-space: nowrap; }
+
+.nav { display: flex; gap: 28px; margin-left: auto; }
+.nav a {
+  position: relative; padding: 4px 0;
+  font-size: .8125rem; letter-spacing: .04em;
+  color: var(--muted); text-decoration: none;
+  transition: color .2s var(--ease);
+}
+.nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
+  height: 1px; background: var(--ink);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .25s var(--ease);
+}
+.nav a:hover, .nav a[aria-current="true"] { color: var(--ink); }
+.nav a:hover::after, .nav a[aria-current="true"]::after { transform: scaleX(1); }
+
+.header-actions { display: flex; gap: 4px; }
+.icon-btn {
+  display: grid; place-items: center;
+  width: 40px; height: 40px; padding: 0;
+  background: none; border: 0; color: var(--ink); cursor: pointer;
+}
+.menu-toggle { display: none; }
+.menu-lines, .menu-lines::before {
+  display: block; width: 20px; height: 1px; background: currentColor;
+  transition: transform .25s var(--ease);
+}
+.menu-lines { position: relative; transform: translateY(-3px); }
+.menu-lines::before { content: ""; position: absolute; top: 6px; }
+.menu-toggle[aria-expanded="true"] .menu-lines { transform: translateY(0) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-lines::before { transform: translateY(-6px) rotate(-90deg); }

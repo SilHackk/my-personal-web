@@ -1,0 +1,12 @@
+/* hero.css: Hero: pirmas ekranas su vardu, šūkiu ir pagrindine nuotrauka. */
+
+/* 6. Hero ------------------------------------------------------------------ */
+.hero { padding: clamp(56px, 9vw, 120px) 0 0; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, var(--hero-photo-width));
+  gap: clamp(40px, 7vw, 112px);
+  align-items: end;
+}
+.hero-text .eyebrow { margin-bottom: 28px; }
+.hero-text .lead { margin-top: 28px; }
