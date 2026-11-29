@@ -187,6 +187,8 @@ p { margin: 0; }
 
 /* Nuotraukų galerija išskleidžiamame tekste */
 .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 12px; }
+/* Jei galerijoje 3 nuotraukos, jos rodomos trimis stulpeliais */
+.gallery:has(> :nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
 
 /* 10. Animacijos: švelnus atsiradimas (išjungiama, jei sistema prašo mažiau judesio) ------ */
 @media (prefers-reduced-motion: no-preference) {

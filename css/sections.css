@@ -91,7 +91,14 @@
 .spotlight .more { margin-top: 40px; }
 .story { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 56px; max-width: none; }
 .story p { color: var(--muted); }
-.story .chips { grid-column: 1 / -1; }
+.story .chips, .story-wide { grid-column: 1 / -1; }
+.story-quote {
+  margin: 12px 0 28px;
+  padding-left: 24px;
+  border-left: 1px solid var(--hairline);
+  max-width: 64ch;
+}
+.story-quote p { margin: 0 0 10px; font: italic 300 1.35rem/1.45 var(--serif); color: inherit; }
 
 
 /* ===== EXPERIENCE: KITOS EILUTĖS (išsiskleidžia paspaudus) ================ */
@@ -128,13 +135,14 @@
   max-width: calc(var(--measure) + 160px + 32px);
   color: var(--muted);
 }
+.row-more .gallery { margin-top: 20px; }
 
 
 /* ===== PROJECTS (kortelės) ================================================ */
 .cards {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: clamp(40px, 5vw, 64px) clamp(24px, 4vw, 48px);
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(40px, 5vw, 64px) clamp(24px, 3vw, 40px);
 }
 .card .photo { margin-bottom: 24px; }
 .card .photo img { transition: transform .3s var(--ease); }
@@ -155,6 +163,18 @@
   padding: 12px 0; border-bottom: 1px solid var(--hairline);
   font-size: .9375rem;
 }
+
+
+/* Smulkesni darbai po kortelėmis ("Also") */
+.minor { margin-top: clamp(48px, 6vw, 72px); }
+.minor-list { margin-top: 12px; border-top: 1px solid var(--hairline); }
+.minor-list li {
+  display: grid; grid-template-columns: 220px 1fr; gap: 32px;
+  padding: 16px 0; border-bottom: 1px solid var(--hairline);
+  align-items: baseline;
+}
+.minor-title { font-weight: 500; }
+.minor-text { color: var(--muted); font-size: .9375rem; }
 
 
 /* ===== SKILLS ============================================================= */
