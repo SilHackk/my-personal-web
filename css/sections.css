@@ -208,5 +208,5 @@
 .contact-list dd { margin: 0; }
 .contact-list a { text-decoration: none; }
 .contact-list a:hover { text-decoration: underline; }
-.inline-links { display: flex; gap: 20px; }
+.inline-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .spotlight-grid:has(> .photo[hidden]) { grid-template-columns: 1fr; }
