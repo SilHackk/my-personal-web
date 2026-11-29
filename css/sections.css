@@ -92,13 +92,6 @@
 .story { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 56px; max-width: none; }
 .story p { color: var(--muted); }
 .story .chips, .story-wide { grid-column: 1 / -1; }
-.story-quote {
-  margin: 12px 0 28px;
-  padding-left: 24px;
-  border-left: 1px solid var(--hairline);
-  max-width: 64ch;
-}
-.story-quote p { margin: 0 0 10px; font: italic 300 1.35rem/1.45 var(--serif); color: inherit; }
 
 
 /* ===== EXPERIENCE: KITOS EILUTĖS (išsiskleidžia paspaudus) ================ */
@@ -200,6 +193,7 @@
 .feature-reverse .feature-photo { order: 2; }
 .feature-text .eyebrow { margin-bottom: 16px; }
 .feature-text .lead { margin-top: 20px; }
+.feature-link { margin-top: 24px; }
 .feature .more-body p { color: var(--muted); }
 
 

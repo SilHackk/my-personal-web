@@ -32,12 +32,14 @@
     images/makeup-portfolio.jpg    Makiažas galerija (Instagram darbai)  4:5
     images/makeup-studio.jpg       Makiažas galerija                     4:5
     images/makeup-class.jpg        Makiažas galerija                     4:5
+    images/makeup-salon.jpg        Makiažas galerija                     4:5
     images/RAM05150-Edit.jpg       Turinio kūrimas pagrindinė            4:5
     images/1.jpeg                  Turinio kūrimas galerija              4:5
     images/ugc-staircase.jpg       Turinio kūrimas galerija              4:5
     images/ugc-event.jpg           Turinio kūrimas galerija              4:5
+    images/ugc-pilates.jpg         Turinio kūrimas galerija              4:5
 
-  Galerija (<div class="gallery">) su 3 nuotraukomis automatiškai rodoma 3 stulpeliais, su 1–2: 2 stulpeliais.
+  Galerija (<div class="gallery">) išsidėsto pati: 3 nuotraukos = 3 stulpeliai, 4 nuotraukos = 2×2, 1–2 = 2 stulpeliai.
 -->
 <html lang="en">
 <head>
@@ -217,7 +219,7 @@
             <li><span class="stat-num">1,000+</span><span class="stat-label">requests from 3 Teams channels in one register</span></li>
             <li><span class="stat-num">100</span><span class="stat-label">analysed in detail with my supervisor</span></li>
             <li><span class="stat-num">2</span><span class="stat-label">AI solutions built and tested</span></li>
-            <li><span class="stat-num">10/10</span><span class="stat-label">supervisor's internship grade</span></li>
+            <li><span class="stat-num">20</span><span class="stat-label">minute talk for Telia's Data Science department</span></li>
           </ul>
         </div>
 
@@ -242,12 +244,8 @@
         <summary><span class="more-open">Read the full story</span><span class="more-close">Show less</span></summary>
         <div class="more-body story">
           <div>
-            <h5 class="label">Getting started</h5>
-            <p>For the first days I shadowed two colleagues, half a day each, to learn the team's tools, terms and workflow. I also joined engineers on a site visit to install an internet connection, and kept a glossary of terms and abbreviations that made the work much faster to understand.</p>
-          </div>
-          <div>
             <h5 class="label">Finding the problem</h5>
-            <p>I read through the questions engineers post in Teams and analysed 100 of them in detail, checking each category with my supervisor. Requests were spread across three channels with no shared record, it wasn't always clear how one had been resolved, and there was no tested way to suggest the right instruction from a message.</p>
+            <p>I started by shadowing colleagues and joining engineers on a site visit, then analysed 100 of their Teams requests in detail with my supervisor. Requests were spread across three channels with no shared record, and there was no tested way to suggest the right instruction from a message.</p>
           </div>
           <div>
             <h5 class="label">Writing the instructions</h5>
@@ -262,25 +260,17 @@
             <p>My supervisor and I checked the generated answers together. Every mistake and its correction went into a feedback file that the model receives as context with each new request, so the same error is less likely to repeat, without retraining the model. Even informal messages full of typos and abbreviations were understood correctly.</p>
           </div>
           <div>
-            <h5 class="label">A second solution and a dashboard</h5>
-            <p>I also built a Copilot Studio agent from the same instruction files and test logs. Its answers were very close to the Python version, which showed the material I prepared can be reused in other AI tools. A Power BI dashboard showed which problems come up most and which are worth automating first.</p>
-          </div>
-          <div>
-            <h5 class="label">Comparing classic models</h5>
-            <p>To apply what I'd learned at university, I compared Logistic Regression and Linear SVC on TF-IDF features, using 5-fold stratified cross-validation and macro-F1. On a random sample of 20 messages Linear SVC classified 11 correctly and Logistic Regression 8. Both struggled with rare categories, so more and better-balanced data matters as much as the choice of model.</p>
+            <h5 class="label">Testing alternatives</h5>
+            <p>I built a second solution in Copilot Studio from the same instruction files; its answers were very close to the Python version. I also compared Logistic Regression and Linear SVC on TF-IDF features with 5-fold stratified cross-validation and macro-F1, and used a Power BI dashboard to see which problems are worth automating first.</p>
           </div>
           <div>
             <h5 class="label">Presenting the work</h5>
-            <p>Every week ended with a working demo and a review with my supervisor. At the end I gave a 20-minute talk to about 20 people from Telia's Data Science department about the solutions, the results and my experience as an intern. The solutions will continue to be tested at Telia, and I was offered a position after the internship.</p>
+            <p>Every week ended with a working demo. At the end I gave a 20-minute talk to about 20 people from Telia's Data Science department on the solutions and results. The solutions will continue to be tested at Telia.</p>
           </div>
           <div class="story-wide">
             <h5 class="label">What I learned</h5>
-            <p>The hardest part wasn't the AI model but getting access to the systems it has to connect to; a small mismatch in an ID can break the whole flow, so it pays to plan an alternative route. A correct category also doesn't guarantee a correct instruction, which is why verified sources and a person who reviews the answer still matter. Working mostly on my own taught me to plan my work, ask other teams for advice, and present results clearly.</p>
+            <p>The hardest part wasn't the AI model but connecting it to real systems, so it pays to plan an alternative route. And a correct category doesn't guarantee a correct answer, which is why verified sources and human review still matter.</p>
           </div>
-          <blockquote class="story-quote story-wide">
-            <p>Demonstrated the ability to analyse a problem independently, choose suitable technical solutions and justify those choices.</p>
-            <footer class="label">Internship supervisor at Telia, translated from Lithuanian</footer>
-          </blockquote>
           <ul class="chips" role="list">
             <li>Python</li><li>LLM integration</li><li>Power Automate</li><li>Microsoft Lists</li>
             <li>Copilot Studio</li><li>Power BI</li><li>JSON</li><li>TF-IDF</li>
@@ -574,7 +564,7 @@
             <div class="gallery">
               <figure class="photo" style="--ratio: 4 / 5">
                 <img src="images/makeup-portfolio.jpg" width="942" height="1254" style="--focus: 50% 0%"
-                     alt="A grid of makeup looks: editorial, runway and special-effects makeup" loading="lazy" decoding="async">
+                     alt="A grid of Silvija's makeup work on Instagram: editorial, runway and special-effects looks" loading="lazy" decoding="async">
               </figure>
               <figure class="photo" style="--ratio: 4 / 5">
                 <img src="images/makeup-studio.jpg" width="1200" height="1600" style="--focus: 45% 60%"
@@ -583,6 +573,10 @@
               <figure class="photo" style="--ratio: 4 / 5">
                 <img src="images/makeup-class.jpg" width="1200" height="1600" style="--focus: 50% 50%"
                      alt="A makeup classroom with ring lights, mirrors and director's chairs" loading="lazy" decoding="async">
+              </figure>
+              <figure class="photo" style="--ratio: 4 / 5">
+                <img src="images/makeup-salon.jpg" width="1200" height="1600" style="--focus: 60% 50%"
+                     alt="A makeup studio with lit mirrors, black chairs and mirrored product stands" loading="lazy" decoding="async">
               </figure>
             </div>
           </div>
@@ -600,6 +594,9 @@
         <p class="eyebrow">Content creation</p>
         <h3 class="h3">In front of and behind the camera</h3>
         <p class="lead">I make user-generated content and short ad videos for brands, including work for the US market.</p>
+        <p class="feature-link">
+          <a class="btn btn-outline" href="https://www.tiktok.com/@music4life071/video/7484322096848391467" target="_blank" rel="noopener">Watch a viral video on TikTok <span aria-hidden="true">↗</span></a>
+        </p>
         <details class="more">
           <summary><span class="more-open">Read more</span><span class="more-close">Show less</span></summary>
           <div class="more-body">
@@ -617,6 +614,10 @@
               <figure class="photo" style="--ratio: 4 / 5">
                 <img src="images/ugc-event.jpg" width="1200" height="1600" style="--focus: 50% 50%"
                      alt="A beauty brand masterclass with a live demonstration and photographers" loading="lazy" decoding="async">
+              </figure>
+              <figure class="photo" style="--ratio: 4 / 5">
+                <img src="images/ugc-pilates.jpg" width="1200" height="1600" style="--focus: 50% 50%"
+                     alt="Mirror selfie of Silvija in a sunlit reformer pilates studio" loading="lazy" decoding="async">
               </figure>
             </div>
           </div>
