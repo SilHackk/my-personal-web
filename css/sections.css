@@ -1,110 +1,164 @@
-/* sections.css: Sekcijos: Now building, The product, Projects, Experience, Skills, Beyond code, Contact. */
+/* sections.css: puslapio sekcijos tokia tvarka, kaip index.html:
+   About · Experience (Telia + kitos eilutės) · Projects · Skills · Beyond code · Contact */
 
-/* 7. Sekcijos -------------------------------------------------------------- */
+.h2 + * { margin-top: 56px; }
 
-/* Now building */
-.status { display: flex; align-items: center; gap: 10px; margin-top: 24px; font-size: .875rem; }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
 
-.principles {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  margin-top: 72px;
+/* ===== ABOUT ============================================================= */
+.about {
+  display: grid;
+  grid-template-columns: minmax(260px, 5fr) 7fr;
+  gap: clamp(40px, 7vw, 112px);
+  align-items: start;
+}
+.about-text .prose { margin-top: 32px; }
+
+.facts { margin: 40px 0 0; border-top: 1px solid var(--hairline); }
+.facts > div {
+  display: grid; grid-template-columns: 120px 1fr; gap: 16px;
+  padding: 14px 0; border-bottom: 1px solid var(--hairline);
+  align-items: baseline;
+}
+.facts dd { margin: 0; }
+
+
+/* ===== EXPERIENCE: TELIA (juodas akcentinis blokas) ======================= */
+.spotlight {
+  background: var(--ink);
+  color: var(--bg);
+  padding: clamp(28px, 5vw, 64px);
+  /* Bloko viduje pilka ir linijos perskaičiuojamos juodam fonui */
+  --muted: color-mix(in srgb, var(--bg) 62%, var(--ink));
+  --hairline: color-mix(in srgb, var(--bg) 20%, var(--ink));
+}
+.spotlight :focus-visible { outline-color: var(--bg); }
+.spotlight .chips li { border-color: var(--hairline); }
+
+.spotlight-head { padding-bottom: 28px; border-bottom: 1px solid var(--hairline); }
+.spotlight-head .meta { margin-bottom: 14px; }
+.spotlight-role { margin-top: 8px; color: var(--muted); }
+
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(32px, 5vw, 72px);
+  padding-top: 40px;
+  align-items: start;
+}
+.spotlight-title {
+  margin: 0 0 20px;
+  font: 300 clamp(1.6rem, 2.6vw, 2.1rem)/1.2 var(--serif);
+  text-wrap: balance;
+}
+.spotlight-lead { color: var(--muted); max-width: 60ch; }
+
+/* Skaičiai po Telia aprašymu */
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  margin-top: 40px;
   border-top: 1px solid var(--hairline);
 }
-.principles li { padding: 28px 28px 0 0; }
-.principles li + li { padding-left: 28px; border-left: 1px solid var(--hairline); }
-.principles p { margin-top: 10px; color: var(--muted); font-size: .9375rem; }
+.stats li { padding: 20px 16px 0 0; }
+.stats li + li { padding-left: 16px; border-left: 1px solid var(--hairline); }
+.stat-num { display: block; font: 300 2.4rem/1 var(--serif); }
+.stat-label { display: block; margin-top: 8px; font-size: .8125rem; color: var(--muted); line-height: 1.4; }
 
-.log { margin-top: 72px; }
-.timeline { border-top: 1px solid var(--hairline); }
-.timeline-item {
-  display: grid; grid-template-columns: 160px 1fr; gap: 24px;
-  padding: 22px 0; border-bottom: 1px solid var(--hairline);
+/* Architektūros schema: žingsniai vienoje eilėje */
+.spotlight-flow { margin-top: 48px; }
+.flow {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--hairline);
+  counter-reset: flow;
 }
-.timeline-title { font-weight: 500; }
-.timeline-text { color: var(--muted); max-width: var(--measure); margin-top: 4px; }
-.timeline-item.is-next { opacity: .7; }
-.timeline-item.is-next .timeline-date::before { content: "→ "; }
-
-/* Product: the one inverted (black) band on the page */
-.section-inverse {
-  margin-top: var(--section-gap);
-  padding: var(--section-gap) 0;
-  background: var(--ink); color: var(--bg);
-  --muted: color-mix(in srgb, var(--bg) 62%, var(--ink));
-  --hairline: color-mix(in srgb, var(--bg) 18%, var(--ink));
-}
-.section-inverse .section-head { border-top-color: var(--bg); }
-.section-inverse .num { color: var(--bg); }
-.section-inverse .btn { border-color: var(--bg); }
-.section-inverse .btn-solid { background: var(--bg); color: var(--ink); }
-.section-inverse .btn-solid:hover { background: transparent; color: var(--bg); }
-.section-inverse .btn-outline { color: var(--bg); }
-.section-inverse .btn-outline:hover { background: var(--bg); color: var(--ink); }
-.section-inverse :focus-visible { outline-color: var(--bg); }
-.section-inverse + .section { padding-top: var(--section-gap); }
-
-.steps { margin: 8px 0 28px; border-top: 1px solid var(--hairline); }
-.steps li {
-  display: flex; gap: 20px; align-items: baseline;
-  padding: 16px 0; border-bottom: 1px solid var(--hairline);
-  font-family: var(--serif); font-size: 1.5rem; font-weight: 300;
-}
-.note { font-size: .875rem; color: var(--muted); }
-
-/* Projects */
-.featured {
-  margin-top: 56px;
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  padding: clamp(28px, 4vw, 56px);
-}
-.featured-head { margin-bottom: 40px; }
-.featured-head .meta { margin-bottom: 14px; }
-.featured-body { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 5vw, 72px); }
-.featured-side .label:not(:first-child) { margin-top: 36px; }
-
-.flow { counter-reset: flow; }
 .flow li {
   counter-increment: flow;
   position: relative;
-  padding: 12px 0 12px 40px;
-  border-bottom: 1px solid var(--hairline);
+  padding: 18px 24px 18px 0;
   font-size: .9375rem;
 }
-.flow li:first-child { border-top: 1px solid var(--hairline); }
 .flow li::before {
   content: counter(flow, decimal-leading-zero);
-  position: absolute; left: 0; top: 15px;
+  display: block; margin-bottom: 8px;
   font-size: .6875rem; letter-spacing: .12em; color: var(--muted);
 }
-
-.project-grid {
-  display: grid; grid-template-columns: repeat(2, 1fr);
-  margin-top: 56px;
-  border-top: 1px solid var(--hairline);
+.flow li:not(:last-child)::after {
+  content: "→";
+  position: absolute; right: 8px; top: 40px;
+  color: var(--muted);
 }
-.project { padding: 32px 32px 36px 0; border-bottom: 1px solid var(--hairline); }
-.project:nth-child(even) { padding-left: 32px; padding-right: 0; border-left: 1px solid var(--hairline); }
-.project .meta { margin-bottom: 12px; }
-.project .h4 a { text-decoration: none; }
-.project .h4 a:hover { text-decoration: underline; }
-.project p:not(.meta) { margin-top: 12px; color: var(--muted); max-width: 52ch; }
-.project .chips { margin-top: 20px; }
 
-/* Experience */
+/* Pilna istorija išskleidus */
+.spotlight .more { margin-top: 40px; }
+.story { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 56px; max-width: none; }
+.story p { color: var(--muted); }
+.story .chips { grid-column: 1 / -1; }
+
+
+/* ===== EXPERIENCE: KITOS EILUTĖS (išsiskleidžia paspaudus) ================ */
 .rows { margin-top: 56px; border-top: 1px solid var(--hairline); }
-.row {
-  display: grid; grid-template-columns: 160px 4fr 5fr; gap: 32px;
-  padding: 28px 0; border-bottom: 1px solid var(--hairline);
+.row { border-bottom: 1px solid var(--hairline); }
+.row > summary {
+  display: grid;
+  grid-template-columns: 160px 4fr 5fr 24px;
+  gap: 32px;
   align-items: baseline;
+  padding: 26px 0;
+  cursor: pointer;
+  list-style: none;
 }
-.row-title { font: 500 1rem/1.4 var(--sans); margin: 0; }
+.row > summary::-webkit-details-marker { display: none; }
+.row > summary:hover .row-title { text-decoration: underline; text-underline-offset: 4px; }
+.row-main { display: flex; flex-direction: column; }
+.row-title { font-weight: 500; }
 .row-org { color: var(--muted); font-size: .9375rem; margin-top: 2px; }
 .row-text { color: var(--muted); font-size: .9375rem; }
 
-/* Skills */
-.skills { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); margin-top: 56px; }
+/* +/× ženklas dešinėje */
+.row-icon { position: relative; width: 14px; height: 14px; align-self: center; justify-self: end; }
+.row-icon::before, .row-icon::after {
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 14px; height: 1px; background: var(--ink);
+  transition: transform .25s var(--ease);
+}
+.row-icon::after { transform: rotate(90deg); }
+.row[open] .row-icon::after { transform: rotate(0deg); }
+
+.row-more {
+  padding: 0 56px 28px calc(160px + 32px);
+  max-width: calc(var(--measure) + 160px + 32px);
+  color: var(--muted);
+}
+
+
+/* ===== PROJECTS (kortelės) ================================================ */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(40px, 5vw, 64px) clamp(24px, 4vw, 48px);
+}
+.card .photo { margin-bottom: 24px; }
+.card .photo img { transition: transform .3s var(--ease); }
+.card:hover .photo img { transform: scale(1.02); }
+.card .meta { margin-bottom: 12px; }
+.card .tag { margin-left: 6px; }
+.card .h4 a { text-decoration: none; }
+.card .h4 a:hover { text-decoration: underline; }
+.card-text { margin-top: 12px; color: var(--muted); max-width: 52ch; }
+.card .more { margin-top: 18px; }
+.card .more-body { padding-top: 20px; }
+.card > .chips { margin-top: 24px; }
+
+/* Progreso žurnalas (AI makeup consultant kortelėje) */
+.timeline { border-top: 1px solid var(--hairline); margin-top: 4px; }
+.timeline li {
+  display: grid; grid-template-columns: 96px 1fr; gap: 16px;
+  padding: 12px 0; border-bottom: 1px solid var(--hairline);
+  font-size: .9375rem;
+}
+
+
+/* ===== SKILLS ============================================================= */
+.skills { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); }
 .skill-list { border-top: 1px solid var(--hairline); }
 .skill-list li {
   display: flex; justify-content: space-between; gap: 16px;
@@ -113,15 +167,23 @@
 .skill-note { color: var(--muted); font-size: .875rem; text-align: right; }
 .langs { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 
-/* Beyond code */
-.beyond-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 40px); }
-.beyond-card .photo { margin-bottom: 22px; }
-.beyond-card img { transition: transform .3s var(--ease); }
-.beyond-card:hover img { transform: scale(1.02); }
-.beyond-card .h4 { margin: 10px 0 12px; }
-.beyond-card p:last-child { color: var(--muted); font-size: .9375rem; }
 
-/* Contact */
+/* ===== BEYOND CODE (didelė nuotrauka + tekstas, eilės keičiasi pusėmis) ==== */
+.feature {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(40px, 7vw, 112px);
+  align-items: center;
+}
+.feature + .feature { margin-top: clamp(72px, 10vw, 128px); }
+.feature-reverse { grid-template-columns: 6fr 5fr; }
+.feature-reverse .feature-photo { order: 2; }
+.feature-text .eyebrow { margin-bottom: 16px; }
+.feature-text .lead { margin-top: 20px; }
+.feature .more-body p { color: var(--muted); }
+
+
+/* ===== CONTACT ============================================================ */
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 112px); }
 .contact .lead { margin-top: 24px; }
 .contact-list { margin: 48px 0 0; border-top: 1px solid var(--hairline); }
@@ -133,3 +195,4 @@
 .contact-list a { text-decoration: none; }
 .contact-list a:hover { text-decoration: underline; }
 .inline-links { display: flex; gap: 20px; }
+.spotlight-grid:has(> .photo[hidden]) { grid-template-columns: 1fr; }

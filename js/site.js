@@ -2,7 +2,7 @@
 //   - tamsaus / šviesaus režimo jungiklis (pasirinkimas išsaugomas)
 //   - mobilus meniu
 //   - aktyvi meniu nuoroda pagal tai, kurią sekciją matai
-//   - "Ask about early access" iš karto parenka formos temą
+//   - trūkstamos nuotraukos: svetainėje paslepiamos, kompiuteryje rodomas failo pavadinimas
 //   - švelnus sekcijų atsiradimas slenkant
 //   - einamieji metai poraštėje
 (function () {
@@ -58,16 +58,31 @@
     sections.forEach((s) => spy.observe(s));
   }
 
-  // --- "Ask about early access" pre-selects the form topic ------------------
-  document.querySelectorAll("[data-topic]").forEach((el) => {
-    el.addEventListener("click", () => {
-      const select = document.getElementById("f-topic");
-      if (select) select.value = el.dataset.topic;
-    });
+  // --- Missing photos ---------------------------------------------------------
+  // On silvijabu.com an empty photo slot is hidden, so the live site never shows
+  // a broken image. On your computer it shows a dashed box with the file name,
+  // so you can see which photo still needs to be added to images/.
+  const isLive = /(^|\.)silvijabu\.com$/.test(location.hostname);
+  function markMissing(img) {
+    const frame = img.closest(".photo");
+    if (!frame || frame.classList.contains("is-missing")) return;
+    if (isLive) frame.hidden = true;
+    else { frame.classList.add("is-missing"); frame.dataset.file = img.getAttribute("src"); }
+  }
+  document.querySelectorAll(".photo img").forEach((img) => {
+    img.addEventListener("error", () => markMissing(img));
+    // Lazy images (e.g. inside closed "Read more") load only later, so ask the
+    // server up front whether the file exists. Doesn't work on file://, where
+    // the error listener above takes over once the image tries to load.
+    if (location.protocol.startsWith("http")) {
+      fetch(img.getAttribute("src"), { method: "HEAD" })
+        .then((res) => { if (!res.ok) markMissing(img); })
+        .catch(() => {});
+    }
   });
 
   // --- Subtle fade-in on scroll (CSS skips it if reduced motion is on) ------
-  const revealTargets = document.querySelectorAll(".section-head, .split, .principles, .log, .featured, .project, .row, .skills, .beyond-card, .contact");
+  const revealTargets = document.querySelectorAll(".section-head, .about, .spotlight, .rows, .card, .skills, .feature, .contact");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {

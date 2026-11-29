@@ -16,7 +16,7 @@ css/sections.css  all page sections
 css/form.css      contact form
 css/footer.css    footer
 css/responsive.css mobile and tablet
-js/site.js        dark mode, mobile menu, subtle animations
+js/site.js        dark mode, mobile menu, animations, missing-photo slots
 images/           photos (.jpg / .jpeg / .png / .webp)
 favicon.svg       browser tab icon
 html/             redirects from old page URLs to sections of index.html
@@ -26,7 +26,8 @@ client/, server/  separate MERN course project (contact messages CRUD)
 ## Kaip redaguoti
 
 - **Tekstas:** `index.html`. Sekcijos pažymėtos komentarais `<!-- ===== PAVADINIMAS ===== -->`.
-- **Nuotrauka:** įmesk failą į `images/` ir pakeisk `src="images/..."`.
+- **Nuotrauka:** įmesk failą į `images/` ir pakeisk `src="images/..."`. Visų nuotraukų vietų sąrašas (failų pavadinimai ir proporcijos) yra `index.html` viršuje. Kol failo nėra, svetainėje ta vieta paslepiama, o kompiuteryje rodomas laukas su failo pavadinimu.
+- **Išskleidžiamas tekstas:** viskas, kas yra `<details> ... </details>` viduje, matosi paspaudus „Read more“.
 - **Nuotraukos pozicija:** `style="--focus: 50% 20%"` ant `<img>` (X kairė→dešinė, Y viršus→apačia).
 - **Nuotraukos proporcija:** `style="--ratio: 4 / 5"` ant `<figure class="photo">`.
 - **Spalvos, šriftai, tarpai:** `css/variables.css`. Kitos dizaino dalys yra atskiruose `css/` failuose (žr. sąrašą viršuje).
