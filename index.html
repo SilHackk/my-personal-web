@@ -10,6 +10,7 @@
         X: 0% kairė, 50% centras, 100% dešinė  ·  Y: 0% viršus, 50% centras, 100% apačia
   - Rėmelio proporcija: style="--ratio: 4 / 5" ant <figure class="photo"> (pvz., 1 / 1, 3 / 2, 16 / 9).
   - Dizainas: css/variables.css (spalvos, šriftai, tarpai) ir kiti css/ failai pagal sritį.
+  - Lietuviška versija: lt/index.html. Pakeitus tekstą ar nuotrauką čia, pakeisk ir ten.
 
   NUOTRAUKŲ VIETOS (įmesk į images/ būtent šiais pavadinimais)
   Kol failo nėra: silvijabu.com svetainėje ta vieta tiesiog paslepiama,
@@ -45,6 +46,8 @@
   <meta name="description" content="Silvija Būbnelytė: Artificial Intelligence Systems student at VILNIUS TECH. Built an AI prototype for technical support at Telia; working where AI meets aesthetics.">
   <meta name="author" content="Silvija Būbnelytė">
   <link rel="canonical" href="https://silvijabu.com/">
+  <link rel="alternate" hreflang="en" href="https://silvijabu.com/">
+  <link rel="alternate" hreflang="lt" href="https://silvijabu.com/lt/">
 
   <!-- Kaip atrodo nuoroda, pasidalinta socialiniuose tinkluose -->
   <meta property="og:type" content="website">
@@ -95,6 +98,7 @@
     </nav>
 
     <div class="header-actions">
+      <a class="lang-switch" href="lt/" hreflang="lt" lang="lt" aria-label="Lietuviškai">LT</a>
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme">
         <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
           <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.25"/>
@@ -419,17 +423,6 @@
         <ul class="chips chips-sm" role="list"><li>Web</li><li>AI-assisted development</li><li>Claude Code</li></ul>
       </article>
 
-    </div>
-
-    <!-- Smulkesni darbai: viena eilutė, be nuotraukos. Naują pridėk nukopijavęs <li>. -->
-    <div class="minor">
-      <h3 class="label">Also</h3>
-      <ul class="minor-list" role="list">
-        <li>
-          <span class="minor-title">Finance tracker</span>
-          <span class="minor-text">University coursework in object-oriented programming: a small Python program for recording income and expenses.</span>
-        </li>
-      </ul>
     </div>
   </div>
 </section>

@@ -7,7 +7,8 @@ Plain static site: HTML, CSS and JavaScript, no build step. GitHub Pages serves 
 ## Files
 
 ```
-index.html        all page content (texts, images, sections)
+index.html        all page content in English (texts, images, sections)
+lt/index.html     the same page in Lithuanian (silvijabu.com/lt/)
 css/variables.css colours, fonts, spacing (start here)
 css/base.css      shared styles, typography, buttons, photo frames
 css/header.css    top menu
@@ -25,7 +26,7 @@ client/, server/  separate MERN course project (contact messages CRUD)
 
 ## Kaip redaguoti
 
-- **Tekstas:** `index.html`. Sekcijos pažymėtos komentarais `<!-- ===== PAVADINIMAS ===== -->`.
+- **Tekstas:** `index.html` (anglų k.) ir `lt/index.html` (lietuvių k.). Pakeitus vieną, pakeisk ir kitą. Sekcijos pažymėtos komentarais `<!-- ===== PAVADINIMAS ===== -->`.
 - **Nuotrauka:** įmesk failą į `images/` ir pakeisk `src="images/..."`. Visų nuotraukų vietų sąrašas (failų pavadinimai ir proporcijos) yra `index.html` viršuje. Kol failo nėra, svetainėje ta vieta paslepiama, o kompiuteryje rodomas laukas su failo pavadinimu.
 - **Išskleidžiamas tekstas:** viskas, kas yra `<details> ... </details>` viduje, matosi paspaudus „Read more“.
 - **Nuotraukos pozicija:** `style="--focus: 50% 20%"` ant `<img>` (X kairė→dešinė, Y viršus→apačia).

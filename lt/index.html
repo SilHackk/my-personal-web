@@ -1,0 +1,637 @@
+<!doctype html>
+<!--
+  silvijabu.com/lt/: lietuviška pagrindinio puslapio versija.
+
+  Tai ../index.html (anglų kalba) kopija su išverstu tekstu. Pakeitus tekstą ar nuotrauką
+  vienoje versijoje, pakeisk ir kitoje. Visi failai bendri, todėl keliai prasideda ../
+  (../css/, ../images/, ../js/). Redagavimo patarimai ir nuotraukų sąrašas yra ../index.html viršuje.
+-->
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silvija Būbnelytė · Dirbtinio intelekto sistemų studentė</title>
+  <meta name="description" content="Silvija Būbnelytė – Dirbtinio intelekto sistemų studentė VILNIUS TECH. Praktikos Telia metu sukūrė DI prototipą techninei pagalbai; dirba ten, kur DI susitinka su estetika.">
+  <meta name="author" content="Silvija Būbnelytė">
+  <link rel="canonical" href="https://silvijabu.com/lt/">
+  <link rel="alternate" hreflang="en" href="https://silvijabu.com/">
+  <link rel="alternate" hreflang="lt" href="https://silvijabu.com/lt/">
+
+  <!-- Kaip atrodo nuoroda, pasidalinta socialiniuose tinkluose -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="lt_LT">
+  <meta property="og:url" content="https://silvijabu.com/lt/">
+  <meta property="og:title" content="Silvija Būbnelytė · Dirbtinio intelekto sistemų studentė">
+  <meta property="og:description" content="Kur dirbtinis intelektas susitinka su estetika.">
+  <meta property="og:image" content="https://silvijabu.com/images/3.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <!-- Pritaiko išsaugotą temą dar prieš puslapiui atsirandant, kad tamsiame režime nemirksėtų balta -->
+  <script>
+    document.documentElement.classList.add("js");
+    try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  </script>
+
+  <!-- Šriftai: Cormorant Garamond (antraštės) + Inter (tekstas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&display=swap">
+
+  <!-- Tie patys dizaino failai kaip angliškoje versijoje -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/hero.css">
+  <link rel="stylesheet" href="../css/sections.css">
+  <link rel="stylesheet" href="../css/form.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+<a class="skip-link" href="#main">Pereiti prie turinio</a>
+
+<!-- ===== ANTRAŠTĖ (meniu) ===== -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top">Silvija Būbnelytė</a>
+
+    <nav class="nav" id="site-nav" aria-label="Pagrindinis meniu">
+      <a href="#about">Apie mane</a>
+      <a href="#experience">Patirtis</a>
+      <a href="#projects">Projektai</a>
+      <a href="#beyond">Ne tik kodas</a>
+      <a href="#contact">Kontaktai</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="lang-switch" href="../" hreflang="en" lang="en" aria-label="In English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Įjungti tamsų režimą">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.25"/>
+          <path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Atidaryti meniu">
+        <span class="menu-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">VILNIUS TECH · Dirbtinio intelekto sistemos</p>
+      <h1 id="hero-title" class="display">Silvija Būbnelytė</h1>
+      <p class="tagline">Kur dirbtinis intelektas susitinka su estetika.</p>
+      <p class="lead">
+        Esu ketvirto kurso Dirbtinio intelekto sistemų studentė Vilniuje.
+        Praktikos Telia metu sukūriau DI prototipą techninei pagalbai, o
+        baigiamajame darbe kuriu DI makiažo konsultantą.
+      </p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#experience">Patirtis</a>
+        <a class="btn btn-outline" href="#contact">Kontaktai</a>
+      </div>
+    </div>
+
+    <figure class="photo hero-figure" style="--ratio: 4 / 5">
+      <img src="../images/3.jpeg" width="1204" height="1600" style="--focus: 50% 15%"
+           alt="Silvija Būbnelytė prie fortepijono šviesiame kambaryje, vilkinti juodos ir kreminės spalvos drabužiais"
+           fetchpriority="high">
+    </figure>
+  </div>
+</section>
+
+<!-- ===== 01 APIE MANE ===== -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="num">01</span>
+      <p class="eyebrow">Apie mane</p>
+    </header>
+
+    <div class="about">
+      <figure class="photo about-photo" style="--ratio: 4 / 5">
+        <img src="../images/1.jpeg" width="1500" height="2000" style="--focus: 50% 30%"
+             alt="Besišypsanti Silvija raudonais sportiniais marškinėliais" loading="lazy" decoding="async">
+      </figure>
+
+      <div class="about-text">
+        <h2 id="about-title" class="h2">Technologijos, skonis ir žmonės</h2>
+        <div class="prose">
+          <p>
+            Studijuoju Dirbtinio intelekto sistemas VILNIUS TECH, ir labiausiai mane
+            domina vieta, kur technologijos susitinka su estetika. Man svarbu ne tik
+            tai, kaip produktas veikia, bet ir kaip jis atrodo bei kokį jausmą kelia:
+            jis turi būti naudingas, aiškus ir iš tiesų malonus naudoti.
+          </p>
+          <p>
+            Stipriausias mano darbas iki šiol yra DI prototipas techninei pagalbai,
+            kurį sukūriau per praktiką Telia. Šalia studijų atstovauju VILNIUS TECH
+            kaip studentų ambasadorė ir kuriu turinį prekių ženklams.
+          </p>
+          <p>
+            Be programavimo mėgstu makiažą, madą ir vizualinį dizainą. Būtent
+            gebėjimas matyti, kas žmogui tinka, atvedė mane prie baigiamojo darbo temos.
+          </p>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Gyvenu</dt><dd>Vilnius, Lietuva</dd></div>
+          <div><dt>Studijos</dt><dd>Dirbtinio intelekto sistemos, VILNIUS TECH, 4 kursas</dd></div>
+          <div><dt>Kryptis</dt><dd>DI produktai, NLP, kompiuterinė rega</dd></div>
+          <div><dt>Kalbos</dt><dd>lietuvių, anglų, vokiečių, ispanų</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 PATIRTIS ===== -->
+<section class="section" id="experience" aria-labelledby="experience-title">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="num">02</span>
+      <p class="eyebrow">Patirtis</p>
+    </header>
+    <h2 id="experience-title" class="h2">Kur dirbau ir mokiausi</h2>
+
+    <!-- ===== TELIA (pagrindinė patirtis, juodas blokas) =====
+         Tik aukšto lygio aprašymas: jokių vidinių pranešimų, sistemų pavadinimų, procedūrų ar klientų duomenų.
+         [[TODO: jei praktikos vadovė buvo moteris, pakeisk „vadovu / vadovas“ į „vadove / vadovė“]] -->
+    <article class="spotlight">
+      <div class="spotlight-head">
+        <p class="meta">2026 m. rugpjūtis – spalis · Praktika · 360 val.</p>
+        <h3 class="h3">Telia Lietuva</h3>
+        <p class="spotlight-role">Jaunesnioji klientų techninės pagalbos specialistė (praktikantė) · Gedimų šalinimo komanda</p>
+      </div>
+
+      <div class="spotlight-grid">
+        <div>
+          <h4 class="spotlight-title">Sukūriau DI prototipą, kuris siūlo atsakymus į pasikartojančius inžinierių klausimus.</h4>
+          <p class="spotlight-lead">
+            Inžinieriai gedimų šalinimo komandos pagalbos prašo keliuose Teams
+            kanaluose, todėl nebuvo vieno užklausų registro ir buvo sunku matyti,
+            kurios problemos kartojasi. Sujungiau užklausas į vieną registrą,
+            suskirsčiau pasikartojančias problemas į kategorijas, parašiau joms
+            instrukcijas žingsnis po žingsnio ir sukūriau prototipą, kuris perskaito
+            naują žinutę, atpažįsta problemą ir atsako atitinkama instrukcija.
+          </p>
+
+          <ul class="stats" role="list">
+            <li><span class="stat-num">1 000+</span><span class="stat-label">užklausų iš 3 Teams kanalų viename registre</span></li>
+            <li><span class="stat-num">100</span><span class="stat-label">išsamiai išanalizuota su praktikos vadovu</span></li>
+            <li><span class="stat-num">2</span><span class="stat-label">sukurti ir išbandyti DI sprendimai</span></li>
+            <li><span class="stat-num">20</span><span class="stat-label">minučių pranešimas Telia duomenų mokslo skyriui</span></li>
+          </ul>
+        </div>
+
+        <figure class="photo spotlight-photo" style="--ratio: 4 / 5">
+          <img src="../images/telia.jpg" width="1200" height="1600" style="--focus: 50% 70%"
+               alt="Silvijos Telia darbuotojo kortelė, iškelta ant stogo terasos virš Vilniaus" loading="lazy" decoding="async">
+        </figure>
+      </div>
+
+      <div class="spotlight-flow">
+        <h4 class="label">Kaip veikia prototipas</h4>
+        <ol class="flow" role="list">
+          <li>Inžinierius parašo klausimą Teams kanale</li>
+          <li>Power Automate įrašo jį į Microsoft Lists</li>
+          <li>Python programa klausia kalbos modelio, kokia tai kategorija</li>
+          <li>Atitinkama instrukcija tampa siūlomu atsakymu</li>
+          <li>Atsakymas pasirodo Teams, o įrašas atnaujinamas</li>
+        </ol>
+      </div>
+
+      <details class="more">
+        <summary><span class="more-open">Skaityti visą istoriją</span><span class="more-close">Rodyti mažiau</span></summary>
+        <div class="more-body story">
+          <div>
+            <h5 class="label">Problemos paieška</h5>
+            <p>Pradėjau stebėdama kolegų darbą ir kartu su inžinieriais vykdama į objektą, o tada su praktikos vadovu išsamiai išanalizavau 100 jų Teams užklausų. Užklausos buvo išmėtytos trijuose kanaluose be bendro registro, ir nebuvo išbandyto būdo pagal žinutę pasiūlyti tinkamą instrukciją.</p>
+          </div>
+          <div>
+            <h5 class="label">Instrukcijų rašymas</h5>
+            <p>Oficialios instrukcijos saugomos vidinėje žinių bazėje, prie kurios negalėjau prisijungti, todėl ieškojau kito kelio. Praktikos vadovas buvo įrašęs vaizdo įrašų, kaip sprendžiamos dažniausios problemos. Juos peržiūrėjau, žingsnius užsirašiau ranka ir pavertiau struktūruotais failais, susietais su kiekviena problemų kategorija.</p>
+          </div>
+          <div>
+            <h5 class="label">Kaip veikia prototipas</h5>
+            <p>Power Automate išmokau iš dokumentacijos ir vaizdo įrašų ir sukūriau tris srautus. Pirmasis kiekvieną naują Teams žinutę įrašo į Microsoft Lists, antrasis perduoda ją Python programai, o ši per Telia vidinę DI platformą naudoja kalbos modelį, kad parinktų kategoriją ir parengtų atsakymo juodraštį. Trečiasis srautas paskelbia atsakymą Teams ir atnaujina sąrašą. Jei žinutėje trūksta informacijos, atsakyme siūloma paklausti inžinieriaus.</p>
+          </div>
+          <div>
+            <h5 class="label">Mokymasis iš pataisymų</h5>
+            <p>Sugeneruotus atsakymus tikrinome kartu su praktikos vadovu. Kiekviena klaida ir jos pataisymas buvo įrašomi į grįžtamojo ryšio failą, kurį modelis gauna kaip kontekstą su kiekviena nauja užklausa, todėl ta pati klaida kartojasi rečiau, o modelio iš naujo apmokyti nereikia. Net neformalios žinutės, pilnos rašybos klaidų ir santrumpų, buvo suprastos teisingai.</p>
+          </div>
+          <div>
+            <h5 class="label">Alternatyvų testavimas</h5>
+            <p>Iš tų pačių instrukcijų failų sukūriau antrą sprendimą su Copilot Studio; jo atsakymai buvo labai artimi Python versijos atsakymams. Taip pat palyginau Logistic Regression ir Linear SVC su TF-IDF požymiais, naudodama 5 dalių stratifikuotą kryžminę patikrą ir macro-F1, o Power BI ataskaita padėjo pamatyti, kurias problemas verta automatizuoti pirmiausia.</p>
+          </div>
+          <div>
+            <h5 class="label">Darbo pristatymas</h5>
+            <p>Kiekviena savaitė baigdavosi veikiančia demonstracija. Pabaigoje skaičiau 20 minučių pranešimą apie sprendimus ir rezultatus maždaug 20 Telia duomenų mokslo skyriaus darbuotojų. Sprendimai toliau bus testuojami Telia.</p>
+          </div>
+          <div class="story-wide">
+            <h5 class="label">Ko išmokau</h5>
+            <p>Sunkiausia buvo ne pats DI modelis, o jo sujungimas su realiomis sistemomis, todėl verta iš anksto turėti alternatyvų kelią. Be to, teisinga kategorija dar negarantuoja teisingo atsakymo, todėl patikrinti šaltiniai ir žmogaus peržiūra išlieka svarbūs.</p>
+          </div>
+          <ul class="chips" role="list">
+            <li>Python</li><li>LLM integracija</li><li>Power Automate</li><li>Microsoft Lists</li>
+            <li>Copilot Studio</li><li>Power BI</li><li>JSON</li><li>TF-IDF</li>
+            <li>Logistic Regression</li><li>Linear SVC</li><li>Kryžminė patikra · macro-F1</li>
+          </ul>
+        </div>
+      </details>
+    </article>
+
+    <!-- ===== KITA PATIRTIS =====
+         Kiekviena eilutė išsiskleidžia paspaudus. Naujausia viršuje. -->
+    <div class="rows">
+      <details class="row">
+        <summary>
+          <span class="row-period">2025</span>
+          <span class="row-main"><span class="row-title">Backend praktikantė</span><span class="row-org">Wargaming</span></span>
+          <span class="row-text">Pirmas žvilgsnis į backend darbą iš vidaus.</span>
+          <span class="row-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="row-more">
+          <p>Dirbau su komandinės eilutės įrankiais ir terminalo aplinkomis, testavau API ir aiškinausi, kaip dera užklausos, atsakymai ir serverio komunikacija, o su komanda bendradarbiavau per Git, dirbdami pagal Agile. Tai davė realų vaizdą, kaip backend komandos dirba kasdien.</p>
+        </div>
+      </details>
+
+      <details class="row">
+        <summary>
+          <span class="row-period">2024 – dabar</span>
+          <span class="row-main"><span class="row-title">Turinio kūrėja</span><span class="row-org">UGC ir trumpos reklamos</span></span>
+          <span class="row-text">Trumpi reklaminiai vaizdo įrašai ir vartotojų turinys prekių ženklams.</span>
+          <span class="row-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="row-more">
+          <p>Kuriu turinį skaitmeninėms platformoms, įskaitant darbus JAV rinkai. Šis darbas yra iš dalies kūrybinis, iš dalies analitinis: sekti tendencijas, pirmosiomis sekundėmis patraukti dėmesį ir padaryti produktą aiškiu kadro centru.</p>
+        </div>
+      </details>
+
+      <details class="row">
+        <summary>
+          <span class="row-period">2023 – dabar</span>
+          <span class="row-main"><span class="row-title">Studentų ambasadorė</span><span class="row-org">VILNIUS TECH</span></span>
+          <span class="row-text">Universiteto pristatymas būsimiems studentams.</span>
+          <span class="row-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="row-more">
+          <p>Kaip studentų ambasadorė ir SPIC komandos narė pristatau studijų programas, skaitau pranešimus mokyklose ir studijų mugėse, prisidedu prie renginių organizavimo ir padedu naujiems studentams stojimo metu.</p>
+          <div class="gallery">
+            <figure class="photo" style="--ratio: 4 / 5">
+              <img src="../images/ambassador-fair.jpg" width="1200" height="1600" style="--focus: 50% 40%"
+                   alt="VILNIUS TECH stendas studijų mugėje su lankstinukais ir mėlynai apsirengusiais ambasadoriais" loading="lazy" decoding="async">
+            </figure>
+            <figure class="photo" style="--ratio: 4 / 5">
+              <img src="../images/ambassador-selfie.jpg" width="900" height="1600" style="--focus: 50% 55%"
+                   alt="Besišypsanti Silvija studijų mugėje su VILNIUS TECH kamuoliu" loading="lazy" decoding="async">
+            </figure>
+            <figure class="photo" style="--ratio: 4 / 5">
+              <img src="../images/ambassador-uniform.jpg" width="1200" height="1600" style="--focus: 50% 35%"
+                   alt="Silvijos asmenukė veidrodyje mėlynu VILNIUS TECH džemperiu" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <details class="row">
+        <summary>
+          <span class="row-period">Nuolat</span>
+          <span class="row-main"><span class="row-title">Renginiai ir hakatonai</span><span class="row-org">HACK4Vilnius · AI Lithuania</span></span>
+          <span class="row-text">Hakatonai, DI susitikimai ir technologijų konferencijos.</span>
+          <span class="row-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="row-more">
+          <p>HACK4Vilnius (2025) hakatone mūsų komanda parengė projekto koncepciją ir pristatė ją finale. Taip pat dalyvauju AI Lithuania renginiuose, universiteto iniciatyvose ir technologijų konferencijose, kad sekčiau sritį ir susipažinčiau su joje kuriančiais žmonėmis.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 PROJEKTAI ===== -->
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="num">03</span>
+      <p class="eyebrow">Projektai</p>
+    </header>
+    <h2 id="projects-title" class="h2">Ką sukūriau ir studijavau</h2>
+
+    <div class="cards">
+
+      <!-- DI makiažo konsultantas (baigiamasis darbas, vykdomas) -->
+      <article class="card">
+        <figure class="photo" style="--ratio: 3 / 2">
+          <img src="../images/makeup-app.jpg" width="1200" height="1600" style="--focus: 50% 42%"
+               alt="Silvija dirba prie baigiamojo darbo su nešiojamuoju kompiuteriu saulėtoje Vilniaus kavinėje" loading="lazy" decoding="async">
+        </figure>
+        <p class="meta">Bakalauro baigiamasis darbas <span class="tag">Vykdomas</span></p>
+        <h3 class="h4">DI makiažo konsultantas</h3>
+        <p class="card-text">Veido analizė ir asmeniniai makiažo pasiūlymai, kurie paaiškina, kodėl jie rekomenduojami.</p>
+        <details class="more">
+          <summary><span class="more-open">Skaityti daugiau</span><span class="more-close">Rodyti mažiau</span></summary>
+          <div class="more-body">
+            <h4 class="label">Problema</h4>
+            <p>Dauguma žmonių nežino, kokios spalvos, produktai ar technikos jiems tinka. Bendras produktų sąrašas pasitikėjimo nekelia; jį kelia asmeninis patarimas su aiškia priežastimi.</p>
+            <h4 class="label">Sprendimo būdas</h4>
+            <p>Nustatyti veido orientyrus ir zonas (MediaPipe ir panašiais įrankiais), tada palyginti taisyklėmis paremtas rekomendacijas su mašininio mokymosi metodu. Kiekvienas pasiūlymas pateikiamas su trumpu paaiškinimu.</p>
+            <h4 class="label">Principai</h4>
+            <p>Pirmiausia sutikimas. Iš nuotraukos nustatytas odos tonas yra tik įvertis, priklausantis nuo apšvietimo ir kameros, todėl naudotojas visada gali jį pataisyti. Kur sistema gali būti šališka, įvertinama ir atvirai nurodoma.</p>
+            <!-- Eigos žurnalas: naujas įrašas VIRŠUJE -->
+            <h4 class="label">Eiga</h4>
+            <ol class="timeline" role="list">
+              <li><span class="timeline-date">Toliau</span><span>Pirmas nedidelis eksperimentas su 10–20 atvirai licencijuotų veido nuotraukų.</span></li>
+              <!-- [[TODO: patikslink, ką tiksliai daro pilotinis kodas]] -->
+              <li><span class="timeline-date">2026 lapkr.</span><span>Pradėtas pilotinis veido analizės dalies kodas.</span></li>
+              <li><span class="timeline-date">2026 lapkr.</span><span>Nustatyta baigiamojo darbo kryptis.</span></li>
+            </ol>
+          </div>
+        </details>
+        <ul class="chips chips-sm" role="list"><li>Kompiuterinė rega</li><li>Rekomendacijos</li><li>Paaiškinamas DI</li></ul>
+      </article>
+
+      <!-- Elektromobilių įkrovimas (Erasmus, Alikantė) -->
+      <article class="card">
+        <figure class="photo" style="--ratio: 3 / 2">
+          <img src="../images/4.jpeg" width="1536" height="2048" style="--focus: 50% 55%"
+               alt="Kompiuterių klasė Alikantės universitete" loading="lazy" decoding="async">
+        </figure>
+        <p class="meta">Erasmus · Alikantės universitetas · 2025</p>
+        <h3 class="h4">Elektromobilių įkrovimo sistema</h3>
+        <p class="card-text">Paskirstyta elektromobilių įkrovimo valdymo sistema Paskirstytųjų sistemų kursui.</p>
+        <details class="more">
+          <summary><span class="more-open">Skaityti daugiau</span><span class="more-close">Rodyti mažiau</span></summary>
+          <div class="more-body">
+            <p>Sistemą sudarė atskiros paslaugos, bendraujančios per tinklą. Darbe daugiausia dėmesio skirta sistemos architektūrai, paskirstytų mazgų komunikacijai ir duomenų tvarkymui.</p>
+            <p>Man didžiausia vertė buvo suprasti, kaip tinklo komponentai bendrauja tarpusavyje ir kaip Docker juos supakuoja ir paleidžia.</p>
+          </div>
+        </details>
+        <ul class="chips chips-sm" role="list"><li>Paskirstytosios sistemos</li><li>Tinklai</li><li>Docker</li><li>Python</li></ul>
+      </article>
+
+      <!-- daugiameciaiaugalai.lt -->
+      <article class="card">
+        <figure class="photo" style="--ratio: 3 / 2">
+          <img src="../images/augalai.jpg" width="900" height="1200" style="--focus: 50% 45%"
+               alt="Besišypsanti moteris prie didelio violetinio rododendro sode" loading="lazy" decoding="async">
+        </figure>
+        <p class="meta">Šeimos projektas</p>
+        <h3 class="h4"><a href="https://daugiameciaiaugalai.lt" target="_blank" rel="noopener">daugiameciaiaugalai.lt <span aria-hidden="true">↗</span></a></h3>
+        <p class="card-text">Svetainė šeimos verslui, auginančiam daugiamečius augalus. Ją sukūriau su Claude Code kaip DI programavimo asistentu.</p>
+        <ul class="chips chips-sm" role="list"><li>Web</li><li>Programavimas su DI</li><li>Claude Code</li></ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 ĮGŪDŽIAI ===== -->
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="num">04</span>
+      <p class="eyebrow">Įgūdžiai</p>
+    </header>
+    <h2 id="skills-title" class="h2">Su kuo dirbu</h2>
+    <div class="skills">
+      <div>
+        <!-- Čia tik tai, kas naudota realiame projekte (ir kur) -->
+        <h3 class="label">Naudota realiuose projektuose</h3>
+        <ul class="skill-list" role="list">
+          <li><span>Python</span><span class="skill-note">LLM integracija, teksto klasifikavimas (Telia)</span></li>
+          <li><span>scikit-learn tipo ML</span><span class="skill-note">TF-IDF, Logistic Regression, Linear SVC</span></li>
+          <li><span>Power Automate</span><span class="skill-note">trys srautai Telia prototipui</span></li>
+          <li><span>Microsoft Lists · OneDrive</span><span class="skill-note">Telia užklausų registras</span></li>
+          <li><span>Copilot Studio</span><span class="skill-note">Telia DI agentas</span></li>
+          <li><span>Power BI</span><span class="skill-note">Telia užklausų analizė</span></li>
+          <li><span>JSON / JSONL</span><span class="skill-note">instrukcijų ir grįžtamojo ryšio failai</span></li>
+          <li><span>HTML / CSS</span><span class="skill-note">ši svetainė</span></li>
+          <li><span>Claude Code</span><span class="skill-note">daugiameciaiaugalai.lt</span></li>
+        </ul>
+      </div>
+      <div>
+        <!-- [[TODO: ar Git ir JavaScript perkelti į „Naudota realiuose projektuose“?]] -->
+        <h3 class="label">Mokiausi studijose</h3>
+        <ul class="chips" role="list">
+          <li>Mašininis mokymasis</li>
+          <li>Gilusis mokymasis</li>
+          <li>NLP</li>
+          <li>Kompiuterinė rega</li>
+          <li>Skaitmeninis vaizdų apdorojimas</li>
+          <li>Paskirstytosios sistemos</li>
+          <li>Docker ir tinklai</li>
+          <li>Backend ir API</li>
+          <li>Debesų kompiuterija</li>
+          <li>Duomenų bazės</li>
+          <li>Git</li>
+          <li>JavaScript</li>
+          <li>React, Node.js, MongoDB</li>
+          <li>C / C++</li>
+          <li>MATLAB</li>
+          <li>VHDL / FPGA</li>
+          <li>IoT</li>
+        </ul>
+
+        <h3 class="label label-spaced">Kalbos</h3>
+        <ul class="langs" role="list">
+          <li>Lietuvių <span class="skill-note">gimtoji</span></li>
+          <li>Anglų <span class="skill-note">C1</span></li>
+          <li>Vokiečių <span class="skill-note">~A2</span></li>
+          <li>Ispanų <span class="skill-note">A1</span></li>
+          <li>Rusų <span class="skill-note">A2</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 NE TIK KODAS ===== -->
+<section class="section" id="beyond" aria-labelledby="beyond-title">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="num">05</span>
+      <p class="eyebrow">Ne tik kodas</p>
+    </header>
+    <h2 id="beyond-title" class="h2">Vietos, skonis ir kamera</h2>
+
+    <!-- Erasmus · Alikantė -->
+    <article class="feature">
+      <figure class="photo feature-photo" style="--ratio: 4 / 5">
+        <img src="../images/5.jpeg" width="1536" height="2048" style="--focus: 50% 50%"
+             alt="Saulėlydis virš palmių Alikantės universiteto miestelyje" loading="lazy" decoding="async">
+      </figure>
+      <div class="feature-text">
+        <p class="eyebrow">Erasmus · Alikantė, Ispanija</p>
+        <h3 class="h3">Trys mėnesiai Alikantėje</h3>
+        <p class="lead">Apie tris mėnesius studijavau Alikantės universitete: nauja šalis, nauja akademinė sistema ir žmonės iš viso pasaulio.</p>
+        <details class="more">
+          <summary><span class="more-open">Skaityti daugiau</span><span class="more-close">Rodyti mažiau</span></summary>
+          <div class="more-body">
+            <h4 class="label">Ką studijavau</h4>
+            <p>Paskirstytąsias sistemas, skaitmeninį vaizdų apdorojimą, operacines sistemas ir informacines sistemas, taip pat lankiau ispanų kalbos kursą pradedantiesiems. Elektromobilių įkrovimo projektas skiltyje „Projektai“ yra iš šio semestro.</p>
+            <h4 class="label">Nauja aplinka</h4>
+            <p>Prisitaikymas prie kitokios akademinės sistemos ir gyvenimas kitoje šalyje padarė mane savarankiškesnę ir labiau pasitikinčią savimi. Susipažinau su žmonėmis iš įvairių kultūrų ir išmokau jaustis kaip namie naujoje vietoje.</p>
+            <h4 class="label">Ką tai pakeitė</h4>
+            <p>Tapo lengviau bendrauti anglų kalba, dirbti tarptautinėse ir daugiakultūrėse komandose ir spręsti problemas, kai viskas klostosi ne pagal planą. Be to, tapau atviresnė ir labiau motyvuota ieškoti naujų galimybių.</p>
+            <div class="gallery">
+              <figure class="photo" style="--ratio: 4 / 5">
+                <img src="../images/alicante-beach.jpeg" width="1536" height="2048" style="--focus: 50% 70%"
+                     alt="Silvija paplūdimyje Alikantėje saulėlydžio metu" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- Makiažas (nuotrauka dešinėje: klasė feature-reverse) -->
+    <article class="feature feature-reverse">
+      <figure class="photo feature-photo" style="--ratio: 4 / 5">
+        <img src="../images/6.jpeg" width="1290" height="833" style="--focus: 4% 50%"
+             alt="Nespalvota nuotrauka: makiažas daromas prieš veidrodį" loading="lazy" decoding="async">
+      </figure>
+      <div class="feature-text">
+        <p class="eyebrow">Makiažas ir estetika</p>
+        <h3 class="h3">Matyti, kas tinka veidui</h3>
+        <p class="lead">Iš makiažo ateina mano estetinis žvilgsnis: kurios spalvos dera tarpusavyje, kas tinka veidui ir kaip šviesa viską pakeičia.</p>
+        <p class="feature-link">
+          <a class="btn btn-outline" href="https://www.instagram.com/silvija_makeup/" target="_blank" rel="noopener">Mano makiažo darbai Instagram <span aria-hidden="true">↗</span></a>
+        </p>
+        <details class="more">
+          <summary><span class="more-open">Skaityti daugiau</span><span class="more-close">Rodyti mažiau</span></summary>
+          <div class="more-body">
+            <p>Visada pastebėdavau, kas žmogui vizualiai tinka: nuo spalvos ir stiliaus iki proporcijų. Makiažas išmokė atidžiai žiūrėti į veidą ir galvoti, kodėl vienas pasirinkimas veikia geriau už kitą.</p>
+            <p>Būtent šį žvilgsnį bando aiškiai apibrėžti mano baigiamasis darbas: makiažo meistro intuiciją paversti rekomendacijomis, kurias sistema gali paaiškinti.</p>
+            <div class="gallery">
+              <figure class="photo" style="--ratio: 4 / 5">
+                <img src="../images/makeup-portfolio.jpg" width="942" height="1254" style="--focus: 50% 0%"
+                     alt="Silvijos makiažo darbų tinklelis Instagram: editoriniai, podiumo ir specialiųjų efektų makiažai" loading="lazy" decoding="async">
+              </figure>
+              <figure class="photo" style="--ratio: 4 / 5">
+                <img src="../images/makeup-studio.jpg" width="1200" height="1600" style="--focus: 45% 60%"
+                     alt="Makiažo vieta su apvaliu apšviestu veidrodžiu, baltu stalu ir aksominiu krėslu" loading="lazy" decoding="async">
+              </figure>
+              <figure class="photo" style="--ratio: 4 / 5">
+                <img src="../images/makeup-class.jpg" width="1200" height="1600" style="--focus: 50% 50%"
+                     alt="Makiažo klasė su žiedinėmis lempomis, veidrodžiais ir režisieriaus kėdėmis" loading="lazy" decoding="async">
+              </figure>
+              <figure class="photo" style="--ratio: 4 / 5">
+                <img src="../images/makeup-salon.jpg" width="1200" height="1600" style="--focus: 60% 50%"
+                     alt="Makiažo studija su apšviestais veidrodžiais, juodomis kėdėmis ir veidrodiniais produktų stovais" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- Turinio kūrimas -->
+    <article class="feature">
+      <figure class="photo feature-photo" style="--ratio: 4 / 5">
+        <img src="../images/RAM05150-Edit.jpg" width="1365" height="2048" style="--focus: 50% 60%"
+             alt="Silvija juoda suknele sėdi krėsle prie lango" loading="lazy" decoding="async">
+      </figure>
+      <div class="feature-text">
+        <p class="eyebrow">Turinio kūrimas</p>
+        <h3 class="h3">Prieš kamerą ir už jos</h3>
+        <p class="lead">Kuriu vartotojų turinį (UGC) ir trumpus reklaminius vaizdo įrašus prekių ženklams, įskaitant darbus JAV rinkai.</p>
+        <p class="feature-link">
+          <a class="btn btn-outline" href="https://www.tiktok.com/@music4life071/video/7484322096848391467" target="_blank" rel="noopener">Žiūrėti išpopuliarėjusį vaizdo įrašą TikTok <span aria-hidden="true">↗</span></a>
+        </p>
+        <details class="more">
+          <summary><span class="more-open">Skaityti daugiau</span><span class="more-close">Rodyti mažiau</span></summary>
+          <div class="more-body">
+            <p>Turinio kūrimas išmokė, kiek pradžia, vaizdas ir aiški žinutė lemia, ar produktas bus pastebėtas. Seku tendencijas, planuoju trumpus formatus ir galvoju apie auditoriją dar prieš įjungdama kamerą.</p>
+            <p>Todėl man taip svarbus pateikimas visame, ką kuriu: geras produktas vertas būti gerai parodytas.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 06 KONTAKTAI ===== -->
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="num">06</span>
+      <p class="eyebrow">Kontaktai</p>
+    </header>
+    <div class="contact">
+      <div>
+        <h2 id="contact-title" class="h2 h2-xl">Pasikalbėkime</h2>
+        <p class="lead">Mielai sulauksiu žinučių iš mentorių, startuolių programų, galimų bendraįkūrėjų bei grožio ir premium prekių ženklų, norinčių bendradarbiauti.</p>
+        <dl class="contact-list">
+          <div><dt>El. paštas</dt><dd><a href="mailto:bubnelytesilvija@gmail.com">bubnelytesilvija@gmail.com</a></dd></div>
+          <div><dt>Telefonas</dt><dd><a href="tel:+37061470950">+370 614 70950</a></dd></div>
+          <div><dt>Gyvenu</dt><dd>Vilnius, Lietuva</dd></div>
+          <div>
+            <dt>Kitur</dt>
+            <dd class="inline-links">
+              <a href="https://www.linkedin.com/in/silvija-bubnelyte" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://github.com/SilHackk" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://www.instagram.com/silvija_bu/" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://www.instagram.com/silvija_makeup/" target="_blank" rel="noopener">Makiažo Instagram</a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Forma siunčia laiškus per Formspree (tas pats adresas kaip angliškoje versijoje) -->
+      <form class="form" action="https://formspree.io/f/xeeydqad" method="POST">
+        <div class="field">
+          <label for="f-name">Vardas</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-email">El. paštas</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="f-topic">Tema</label>
+          <select id="f-topic" name="topic" required>
+            <option value="" selected disabled>Pasirinkite temą</option>
+            <option>Mentorystė ar startuolių programa</option>
+            <option>Partnerystė ar bendras verslas</option>
+            <option>Bendradarbiavimas su prekės ženklu ar UGC</option>
+            <option>Kita</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-message">Žinutė</label>
+          <textarea id="f-message" name="message" rows="5" required></textarea>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="consent" required>
+          <span>Sutinku, kad mano duomenys būtų naudojami tik atsakyti į šią žinutę.</span>
+        </label>
+        <button class="btn btn-solid" type="submit">Siųsti žinutę</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== PORAŠTĖ ===== -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Silvija Būbnelytė</p>
+    <p>Vilnius, Lietuva</p>
+    <a href="#top">Į viršų</a>
+  </div>
+</footer>
+
+<script src="../js/site.js" defer></script>
+</body>
+</html>

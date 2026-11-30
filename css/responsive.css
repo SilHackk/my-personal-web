@@ -46,7 +46,7 @@
 }
 
 @media (max-width: 560px) {
-  .facts > div, .contact-list > div, .minor-list li { grid-template-columns: 1fr; gap: 4px; }
+  .facts > div, .contact-list > div { grid-template-columns: 1fr; gap: 4px; }
   .row > summary { grid-template-columns: 1fr 24px; gap: 6px 16px; }
   .row-period { grid-column: 1; }
   .row-main { grid-column: 1; grid-row: 2; }

@@ -158,18 +158,6 @@
 }
 
 
-/* Smulkesni darbai po kortelėmis ("Also") */
-.minor { margin-top: clamp(48px, 6vw, 72px); }
-.minor-list { margin-top: 12px; border-top: 1px solid var(--hairline); }
-.minor-list li {
-  display: grid; grid-template-columns: 220px 1fr; gap: 32px;
-  padding: 16px 0; border-bottom: 1px solid var(--hairline);
-  align-items: baseline;
-}
-.minor-title { font-weight: 500; }
-.minor-text { color: var(--muted); font-size: .9375rem; }
-
-
 /* ===== SKILLS ============================================================= */
 .skills { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); }
 .skill-list { border-top: 1px solid var(--hairline); }
