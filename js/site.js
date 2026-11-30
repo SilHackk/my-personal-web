@@ -8,6 +8,11 @@
 (function () {
   const root = document.documentElement;
 
+  // Mygtukų užrašai ekrano skaitytuvams pagal puslapio kalbą (<html lang="...">)
+  const t = root.lang === "lt"
+    ? { dark: "Įjungti tamsų režimą", light: "Įjungti šviesų režimą", open: "Atidaryti meniu", close: "Uždaryti meniu" }
+    : { dark: "Switch to dark theme", light: "Switch to light theme", open: "Open menu", close: "Close menu" };
+
   // --- Current year in the footer -------------------------------------------
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -16,7 +21,7 @@
   const themeBtn = document.querySelector(".theme-toggle");
   function syncThemeLabel() {
     const dark = root.dataset.theme === "dark";
-    themeBtn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    themeBtn.setAttribute("aria-label", dark ? t.light : t.dark);
   }
   if (themeBtn) {
     syncThemeLabel();
@@ -33,7 +38,7 @@
   const nav = document.getElementById("site-nav");
   function setMenu(open) {
     menuBtn.setAttribute("aria-expanded", String(open));
-    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menuBtn.setAttribute("aria-label", open ? t.close : t.open);
     nav.classList.toggle("is-open", open);
   }
   if (menuBtn && nav) {
