@@ -1,12 +1,31 @@
-/* hero.css: Hero: pirmas ekranas su vardu, šūkiu ir pagrindine nuotrauka. */
+/* hero.css: Hero: pirmas ekranas su vardu, šūkiu, nuotrauka ir rodykle žemyn. */
 
 /* 6. Hero ------------------------------------------------------------------ */
-.hero { padding: clamp(56px, 9vw, 120px) 0 0; }
+/* Užima visą pirmą ekraną (be meniu juostos), rodyklė lieka apačioje */
+.hero {
+  min-height: calc(100svh - 68px);
+  display: flex; flex-direction: column;
+  padding: clamp(40px, 7vw, 96px) 0 20px;
+}
 .hero-grid {
+  flex: 1;
   display: grid;
   grid-template-columns: 1fr minmax(280px, var(--hero-photo-width));
   gap: clamp(40px, 7vw, 112px);
   align-items: end;
+  align-content: center;
 }
-.hero-text .eyebrow { margin-bottom: 28px; }
-.hero-text .lead { margin-top: 28px; }
+
+/* Rodyklė žemyn per centrą */
+.scroll-cue {
+  align-self: center;
+  display: grid; place-items: center;
+  width: 44px; height: 44px; margin-top: 28px;
+  color: var(--muted);
+  transition: color .2s var(--ease);
+}
+.scroll-cue:hover { color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue svg { animation: cue 2.4s var(--ease) infinite; }
+  @keyframes cue { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+}

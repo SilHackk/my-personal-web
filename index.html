@@ -118,18 +118,8 @@
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="eyebrow">VILNIUS TECH · Artificial Intelligence Systems</p>
       <h1 id="hero-title" class="display">Silvija Būbnelytė</h1>
       <p class="tagline">Where AI meets aesthetics.</p>
-      <p class="lead">
-        I'm a fourth-year AI Systems student in Vilnius. During my internship at
-        Telia I built an AI prototype for technical support, and for my thesis
-        I'm working on an AI makeup consultant.
-      </p>
-      <div class="actions">
-        <a class="btn btn-solid" href="#experience">Experience</a>
-        <a class="btn btn-outline" href="#contact">Contact</a>
-      </div>
     </div>
 
     <figure class="photo hero-figure" style="--ratio: 4 / 5">
@@ -138,6 +128,12 @@
            fetchpriority="high">
     </figure>
   </div>
+  <!-- Rodyklė apačioje per centrą: nuveda į About -->
+  <a class="scroll-cue" href="#about" aria-label="Scroll to About">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    </svg>
+  </a>
 </section>
 
 <!-- ===== 01 ABOUT ===== -->
@@ -149,8 +145,9 @@
     </header>
 
     <div class="about">
-      <figure class="photo about-photo" style="--ratio: 4 / 5">
-        <img src="images/1.jpeg" width="1500" height="2000" style="--focus: 50% 30%"
+      <!-- photo-mono = nespalvota nuotrauka. Jei nori spalvotos, ištrink žodį photo-mono. -->
+      <figure class="photo about-photo photo-mono" style="--ratio: 4 / 5">
+        <img src="images/1.jpeg" width="1500" height="2000" style="--focus: 50% 35%"
              alt="Silvija smiling in a red sports jersey" loading="lazy" decoding="async">
       </figure>
 
@@ -158,15 +155,10 @@
         <h2 id="about-title" class="h2">Technology, taste and people</h2>
         <div class="prose">
           <p>
-            I study Artificial Intelligence Systems at VILNIUS TECH, and I'm most
-            interested in the point where technology meets aesthetics. I care about
-            how a product looks and feels as much as how it works: it should be
-            useful, clear and genuinely pleasant to use.
-          </p>
-          <p>
-            My strongest work so far is an AI prototype for technical support that
-            I built during my internship at Telia. Alongside my studies I represent
-            VILNIUS TECH as a student ambassador and create content for brands.
+            My strongest work so far comes from my internship at Telia, where I
+            built a prototype that reads engineers' support requests and suggests
+            the right instruction. Alongside my studies I represent VILNIUS TECH as
+            a student ambassador and create content for brands.
           </p>
           <p>
             Outside of code I love makeup, fashion and visual design. That eye for
@@ -219,7 +211,6 @@
             <li><span class="stat-num">1,000+</span><span class="stat-label">requests from 3 Teams channels in one register</span></li>
             <li><span class="stat-num">100</span><span class="stat-label">analysed in detail with my supervisor</span></li>
             <li><span class="stat-num">2</span><span class="stat-label">AI solutions built and tested</span></li>
-            <li><span class="stat-num">20</span><span class="stat-label">minute talk for Telia's Data Science department</span></li>
           </ul>
         </div>
 
@@ -265,7 +256,7 @@
           </div>
           <div>
             <h5 class="label">Presenting the work</h5>
-            <p>Every week ended with a working demo. At the end I gave a 20-minute talk to about 20 people from Telia's Data Science department on the solutions and results. The solutions will continue to be tested at Telia.</p>
+            <p>Every week ended with a working demo. The solutions will continue to be tested at Telia.</p>
           </div>
           <div class="story-wide">
             <h5 class="label">What I learned</h5>
@@ -377,16 +368,6 @@
             <p>Most people don't know which colours, products or techniques suit them. A generic product list doesn't build trust; personal advice with a clear reason behind it does.</p>
             <h4 class="label">Approach</h4>
             <p>Locate facial landmarks and regions (MediaPipe and similar tools), then compare rule-based recommendations with a machine-learning approach. Every suggestion comes with a short explanation.</p>
-            <h4 class="label">Principles</h4>
-            <p>Consent first. A skin tone read from a photo is an estimate that depends on light and camera, so the user can always correct it. Where the system may be biased is evaluated and stated openly.</p>
-            <!-- Progreso žurnalas: naujas įrašas VIRŠUJE -->
-            <h4 class="label">Progress</h4>
-            <ol class="timeline" role="list">
-              <li><span class="timeline-date">Next</span><span>First small experiment on 10–20 openly licensed face images.</span></li>
-              <!-- [[TODO: patikslink, ką tiksliai daro pilotinis kodas]] -->
-              <li><span class="timeline-date">Nov 2026</span><span>Pilot code started on the face-analysis part.</span></li>
-              <li><span class="timeline-date">Nov 2026</span><span>Thesis direction set.</span></li>
-            </ol>
           </div>
         </details>
         <ul class="chips chips-sm" role="list"><li>Computer vision</li><li>Recommendations</li><li>Explainable AI</li></ul>
@@ -505,8 +486,8 @@
       </figure>
       <div class="feature-text">
         <p class="eyebrow">Erasmus · Alicante, Spain</p>
-        <h3 class="h3">Three months in Alicante</h3>
-        <p class="lead">I spent about three months studying at the University of Alicante: a new country, a new academic system and people from all over the world.</p>
+        <h3 class="h3">Six months in Alicante</h3>
+        <p class="lead">A new country, a new academic system and people from all over the world.</p>
         <details class="more">
           <summary><span class="more-open">Read more</span><span class="more-close">Show less</span></summary>
           <div class="more-body">
