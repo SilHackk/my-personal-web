@@ -21,7 +21,6 @@ js/site.js        dark mode, mobile menu, animations, missing-photo slots
 images/           photos (.jpg / .jpeg / .png / .webp)
 favicon.svg       browser tab icon
 html/             redirects from old page URLs to sections of index.html
-client/, server/  separate MERN course project (contact messages CRUD)
 ```
 
 ## Kaip redaguoti
@@ -37,12 +36,3 @@ client/, server/  separate MERN course project (contact messages CRUD)
 Peržiūra lokaliai: atidaryk `index.html` naršyklėje arba paleisk `python -m http.server 8000` ir eik į http://localhost:8000.
 
 Patarimas: didelės nuotraukos lėtina puslapį. Prieš įkeliant verta jas sumažinti iki ~1600 px ilgesnės kraštinės (pvz., per squoosh.app).
-
-## MERN course project (client/, server/)
-
-A React (Vite) + Express + MongoDB Atlas app for creating, reading, updating and deleting contact messages.
-
-```bash
-cd server && npm install && npm run dev      # needs server/.env: MONGO_URI=..., PORT=5000
-cd client && npm install && npm run dev
-```

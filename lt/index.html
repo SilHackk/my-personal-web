@@ -87,18 +87,8 @@
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="eyebrow">VILNIUS TECH · Dirbtinio intelekto sistemos</p>
       <h1 id="hero-title" class="display">Silvija Būbnelytė</h1>
       <p class="tagline">Kur dirbtinis intelektas susitinka su estetika.</p>
-      <p class="lead">
-        Esu ketvirto kurso Dirbtinio intelekto sistemų studentė Vilniuje.
-        Praktikos Telia metu sukūriau DI prototipą techninei pagalbai, o
-        baigiamajame darbe kuriu DI makiažo konsultantą.
-      </p>
-      <div class="actions">
-        <a class="btn btn-solid" href="#experience">Patirtis</a>
-        <a class="btn btn-outline" href="#contact">Kontaktai</a>
-      </div>
     </div>
 
     <figure class="photo hero-figure" style="--ratio: 4 / 5">
@@ -107,6 +97,12 @@
            fetchpriority="high">
     </figure>
   </div>
+  <!-- Rodyklė apačioje per centrą: nuveda į „Apie mane“ -->
+  <a class="scroll-cue" href="#about" aria-label="Slinkti į skiltį „Apie mane“">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    </svg>
+  </a>
 </section>
 
 <!-- ===== 01 APIE MANE ===== -->
@@ -118,8 +114,9 @@
     </header>
 
     <div class="about">
-      <figure class="photo about-photo" style="--ratio: 4 / 5">
-        <img src="../images/1.jpeg" width="1500" height="2000" style="--focus: 50% 30%"
+      <!-- photo-mono = nespalvota nuotrauka. Jei nori spalvotos, ištrink žodį photo-mono. -->
+      <figure class="photo about-photo photo-mono" style="--ratio: 4 / 5">
+        <img src="../images/1.jpeg" width="1500" height="2000" style="--focus: 50% 35%"
              alt="Besišypsanti Silvija raudonais sportiniais marškinėliais" loading="lazy" decoding="async">
       </figure>
 
@@ -127,15 +124,10 @@
         <h2 id="about-title" class="h2">Technologijos, skonis ir žmonės</h2>
         <div class="prose">
           <p>
-            Studijuoju Dirbtinio intelekto sistemas VILNIUS TECH, ir labiausiai mane
-            domina vieta, kur technologijos susitinka su estetika. Man svarbu ne tik
-            tai, kaip produktas veikia, bet ir kaip jis atrodo bei kokį jausmą kelia:
-            jis turi būti naudingas, aiškus ir iš tiesų malonus naudoti.
-          </p>
-          <p>
-            Stipriausias mano darbas iki šiol yra DI prototipas techninei pagalbai,
-            kurį sukūriau per praktiką Telia. Šalia studijų atstovauju VILNIUS TECH
-            kaip studentų ambasadorė ir kuriu turinį prekių ženklams.
+            Stipriausią savo darbą iki šiol atlikau per praktiką Telia: sukūriau
+            prototipą, kuris perskaito inžinierių pagalbos užklausas ir pasiūlo
+            tinkamą instrukciją. Šalia studijų atstovauju VILNIUS TECH kaip studentų
+            ambasadorė ir kuriu turinį prekių ženklams.
           </p>
           <p>
             Be programavimo mėgstu makiažą, madą ir vizualinį dizainą. Būtent
@@ -189,7 +181,6 @@
             <li><span class="stat-num">1 000+</span><span class="stat-label">užklausų iš 3 Teams kanalų viename registre</span></li>
             <li><span class="stat-num">100</span><span class="stat-label">išsamiai išanalizuota su praktikos vadovu</span></li>
             <li><span class="stat-num">2</span><span class="stat-label">sukurti ir išbandyti DI sprendimai</span></li>
-            <li><span class="stat-num">20</span><span class="stat-label">minučių pranešimas Telia duomenų mokslo skyriui</span></li>
           </ul>
         </div>
 
@@ -235,7 +226,7 @@
           </div>
           <div>
             <h5 class="label">Darbo pristatymas</h5>
-            <p>Kiekviena savaitė baigdavosi veikiančia demonstracija. Pabaigoje skaičiau 20 minučių pranešimą apie sprendimus ir rezultatus maždaug 20 Telia duomenų mokslo skyriaus darbuotojų. Sprendimai toliau bus testuojami Telia.</p>
+            <p>Kiekviena savaitė baigdavosi veikiančia demonstracija. Sprendimai toliau bus testuojami Telia.</p>
           </div>
           <div class="story-wide">
             <h5 class="label">Ko išmokau</h5>
@@ -345,16 +336,6 @@
             <p>Dauguma žmonių nežino, kokios spalvos, produktai ar technikos jiems tinka. Bendras produktų sąrašas pasitikėjimo nekelia; jį kelia asmeninis patarimas su aiškia priežastimi.</p>
             <h4 class="label">Sprendimo būdas</h4>
             <p>Nustatyti veido orientyrus ir zonas (MediaPipe ir panašiais įrankiais), tada palyginti taisyklėmis paremtas rekomendacijas su mašininio mokymosi metodu. Kiekvienas pasiūlymas pateikiamas su trumpu paaiškinimu.</p>
-            <h4 class="label">Principai</h4>
-            <p>Pirmiausia sutikimas. Iš nuotraukos nustatytas odos tonas yra tik įvertis, priklausantis nuo apšvietimo ir kameros, todėl naudotojas visada gali jį pataisyti. Kur sistema gali būti šališka, įvertinama ir atvirai nurodoma.</p>
-            <!-- Eigos žurnalas: naujas įrašas VIRŠUJE -->
-            <h4 class="label">Eiga</h4>
-            <ol class="timeline" role="list">
-              <li><span class="timeline-date">Toliau</span><span>Pirmas nedidelis eksperimentas su 10–20 atvirai licencijuotų veido nuotraukų.</span></li>
-              <!-- [[TODO: patikslink, ką tiksliai daro pilotinis kodas]] -->
-              <li><span class="timeline-date">2026 lapkr.</span><span>Pradėtas pilotinis veido analizės dalies kodas.</span></li>
-              <li><span class="timeline-date">2026 lapkr.</span><span>Nustatyta baigiamojo darbo kryptis.</span></li>
-            </ol>
           </div>
         </details>
         <ul class="chips chips-sm" role="list"><li>Kompiuterinė rega</li><li>Rekomendacijos</li><li>Paaiškinamas DI</li></ul>
@@ -472,8 +453,8 @@
       </figure>
       <div class="feature-text">
         <p class="eyebrow">Erasmus · Alikantė, Ispanija</p>
-        <h3 class="h3">Trys mėnesiai Alikantėje</h3>
-        <p class="lead">Apie tris mėnesius studijavau Alikantės universitete: nauja šalis, nauja akademinė sistema ir žmonės iš viso pasaulio.</p>
+        <h3 class="h3">Šeši mėnesiai Alikantėje</h3>
+        <p class="lead">Nauja šalis, nauja akademinė sistema ir žmonės iš viso pasaulio.</p>
         <details class="more">
           <summary><span class="more-open">Skaityti daugiau</span><span class="more-close">Rodyti mažiau</span></summary>
           <div class="more-body">

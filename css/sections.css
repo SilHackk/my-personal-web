@@ -54,7 +54,7 @@
 
 /* Skaičiai po Telia aprašymu */
 .stats {
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(3, 1fr);
   margin-top: 40px;
   border-top: 1px solid var(--hairline);
 }
@@ -148,14 +148,6 @@
 .card .more { margin-top: 18px; }
 .card .more-body { padding-top: 20px; }
 .card > .chips { margin-top: 24px; }
-
-/* Progreso žurnalas (AI makeup consultant kortelėje) */
-.timeline { border-top: 1px solid var(--hairline); margin-top: 4px; }
-.timeline li {
-  display: grid; grid-template-columns: 96px 1fr; gap: 16px;
-  padding: 12px 0; border-bottom: 1px solid var(--hairline);
-  font-size: .9375rem;
-}
 
 
 /* ===== SKILLS ============================================================= */
