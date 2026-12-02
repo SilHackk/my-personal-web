@@ -86,6 +86,22 @@
     }
   });
 
+  // --- Hero nuotrauka slenkant juda šiek tiek lėčiau (iki 24 px) -----------------
+  const heroImg = document.querySelector(".hero-figure img");
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (heroImg && !calm) {
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const shift = Math.min(window.scrollY * 0.05, 24);
+        heroImg.style.setProperty("--hero-shift", shift.toFixed(1) + "px");
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
   // --- Subtle fade-in on scroll (CSS skips it if reduced motion is on) ------
   const revealTargets = document.querySelectorAll(".section-head, .about, .spotlight, .rows, .card, .skills, .feature, .contact");
   if ("IntersectionObserver" in window) {

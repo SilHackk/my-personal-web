@@ -10,8 +10,6 @@
 }
 .header-inner { display: flex; align-items: center; gap: 32px; height: 68px; }
 
-.wordmark { font-size: 1.375rem; text-decoration: none; white-space: nowrap; }
-
 .nav { display: flex; gap: 28px; margin-left: auto; }
 .nav a {
   position: relative; padding: 4px 0;
@@ -28,17 +26,21 @@
 .nav a:hover, .nav a[aria-current="true"] { color: var(--ink); }
 .nav a:hover::after, .nav a[aria-current="true"]::after { transform: scaleX(1); }
 
-.header-actions { display: flex; align-items: center; gap: 4px; }
+.header-actions { display: flex; align-items: center; gap: 10px; }
 
-/* Kalbos perjungiklis (EN / LT) */
+/* Kalbos (EN / LT) ir tamsaus režimo mygtukai: apvesti plonu apskritimu */
+.header-actions .lang-switch, .header-actions .theme-toggle {
+  width: 38px; height: 38px;
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  border-radius: 50%;
+  transition: border-color .2s var(--ease), background-color .2s var(--ease), color .2s var(--ease);
+}
 .lang-switch {
   display: grid; place-items: center;
-  min-width: 40px; height: 40px;
-  font-size: .75rem; font-weight: 500; letter-spacing: .12em;
-  color: var(--muted); text-decoration: none;
-  transition: color .2s var(--ease);
+  font-size: .6875rem; font-weight: 500; letter-spacing: .08em;
+  color: var(--ink); text-decoration: none;
 }
-.lang-switch:hover { color: var(--ink); }
+.header-actions .lang-switch:hover, .header-actions .theme-toggle:hover { border-color: var(--ink); background: var(--ink); color: var(--bg); }
 .icon-btn {
   display: grid; place-items: center;
   width: 40px; height: 40px; padding: 0;

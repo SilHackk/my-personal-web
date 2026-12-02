@@ -1,4 +1,10 @@
-/* hero.css: Hero: pirmas ekranas su vardu, šūkiu, nuotrauka ir rodykle žemyn. */
+/* hero.css: Hero: pirmas ekranas su vardu, šūkiu, nuotrauka ir rodykle žemyn.
+   Efektai atsidarius puslapiui:
+     1) vardo žodžiai po vieną išnyra iš apačios,
+     2) nupiešiama plona linija ir atsiranda šūkis,
+     3) nuotrauka atsiveria kaip uždanga ir lėtai priartėja į vietą,
+     4) slenkant žemyn nuotrauka juda šiek tiek lėčiau nei puslapis (js/site.js).
+   Jei sistemoje įjungta „mažiau judesio“, efektų nėra. */
 
 /* 6. Hero ------------------------------------------------------------------ */
 /* Užima visą pirmą ekraną (be meniu juostos), rodyklė lieka apačioje */
@@ -6,6 +12,7 @@
   min-height: calc(100svh - 68px);
   display: flex; flex-direction: column;
   padding: clamp(40px, 7vw, 96px) 0 20px;
+  overflow: hidden;
 }
 .hero-grid {
   flex: 1;
@@ -16,6 +23,27 @@
   align-content: center;
 }
 
+/* Vardas: kiekvienas žodis savo „langelyje“, iš kurio išnyra */
+.hero .display { font-size: clamp(3.25rem, 8vw, 6.5rem); }
+.hero .word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: .12em 0 .14em;   /* vietos Ū brūkšniui ir j / y uodegoms */
+  margin: -.12em 0 -.14em;
+}
+.hero .word > span { display: inline-block; }
+
+/* Plona linija tarp vardo ir šūkio */
+.hero-rule {
+  display: block;
+  width: 72px; height: 1px;
+  margin: 28px 0 0;
+  background: var(--ink);
+  transform-origin: left;
+}
+.hero .tagline { margin-top: 20px; }
+
 /* Rodyklė žemyn per centrą */
 .scroll-cue {
   align-self: center;
@@ -25,7 +53,30 @@
   transition: color .2s var(--ease);
 }
 .scroll-cue:hover { color: var(--ink); }
+
+/* Nuotrauka: lėtas judėjimas slenkant (reikšmę --hero-shift nustato js/site.js) */
+.hero-figure img { transform: translateY(var(--hero-shift, 0px)) scale(1.1); }
+
 @media (prefers-reduced-motion: no-preference) {
-  .scroll-cue svg { animation: cue 2.4s var(--ease) infinite; }
+  .hero .word > span { animation: hero-rise 1.1s cubic-bezier(.2, .7, .1, 1) both; }
+  .hero .word:nth-child(2) > span { animation-delay: .12s; }
+
+  .hero-rule { animation: hero-draw .9s var(--ease) .55s both; }
+  .hero .tagline { animation: hero-fade 1s var(--ease) .75s both; }
+
+  .hero-figure { animation: hero-curtain 1.4s cubic-bezier(.7, 0, .2, 1) .15s both; }
+  .hero-figure img { animation: hero-zoom 2.4s cubic-bezier(.2, .7, .1, 1) .15s both; }
+
+  .scroll-cue { animation: hero-fade .8s var(--ease) 1.4s both; }
+  .scroll-cue svg { animation: cue 2.4s var(--ease) 2.2s infinite; }
+
+  @keyframes hero-rise    { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes hero-draw    { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes hero-fade    { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes hero-curtain { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+  @keyframes hero-zoom    { from { scale: 1.18; } to { scale: 1; } }
   @keyframes cue { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-figure img { transform: none; }
 }
