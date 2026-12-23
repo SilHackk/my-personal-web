@@ -33,7 +33,7 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
 .skip-link:focus { top: 16px; }
 
 /* 3. Tipografija ------------------------------------------------------------ */
-.display, .h2, .h3, .h4, .wordmark {
+.display, .h2, .h3, .h4 {
   font-family: var(--serif);
   font-weight: 400;
   letter-spacing: -0.01em;

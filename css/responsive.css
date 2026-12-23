@@ -32,8 +32,6 @@
   .nav a::after { display: none; }
   .header-actions { margin-left: auto; }
 
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-figure { max-width: 480px; }
 
   .story { grid-template-columns: 1fr; }
   .cards { grid-template-columns: 1fr; }

@@ -9,6 +9,8 @@
   --muted: #6E6E6A;     /* antrinis (pilkas) tekstas */
   --hairline: #E4E3DF;  /* plonos 1px linijos */
   --accent: #0B0B0B;    /* akcentas yra juoda, ne spalva */
+  --hero-deep: #E2DDD4; /* hero fono tamsesnis (viršutinis) atspalvis */
+  --hero-soft: #EEEBE5; /* hero fono šviesesnis atspalvis */
 
   /* Šriftai (jei keiti, pakeisk ir Google Fonts nuorodą index.html <head>) */
   --serif: "Cormorant Garamond", "Times New Roman", serif;   /* antraštės */
@@ -19,7 +21,6 @@
   --gutter: clamp(20px, 5vw, 40px);        /* tarpas nuo ekrano kraštų */
   --section-gap: clamp(88px, 12vw, 152px); /* tarpas tarp sekcijų */
   --measure: 68ch;                         /* maks. teksto eilutės ilgis */
-  --hero-photo-width: 420px;               /* hero nuotraukos plotis kompiuteryje */
   --ease: cubic-bezier(.2, .6, .2, 1);     /* animacijų kreivė */
 
   color-scheme: light;
@@ -33,5 +34,7 @@
   --muted: #A3A39E;
   --hairline: #2A2A28;
   --accent: #FAFAF8;
+  --hero-deep: #1E1D1B;
+  --hero-soft: #161615;
   color-scheme: dark;
 }
