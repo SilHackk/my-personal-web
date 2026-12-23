@@ -1,30 +1,54 @@
-/* hero.css: Hero: pirmas ekranas su vardu, šūkiu, nuotrauka ir rodykle žemyn.
+/* hero.css: Hero: pirmas ekranas. Tik vardas per vidurį ir rodyklė žemyn.
+   Fonas: lėtai judantis, išsiliejęs ombre – viršuje šiek tiek tamsesnis,
+   apačioje susilieja su puslapio fonu. Spalvos: --hero-deep ir --hero-soft (variables.css).
    Efektai atsidarius puslapiui:
      1) vardo žodžiai po vieną išnyra iš apačios,
-     2) nupiešiama plona linija ir atsiranda šūkis,
-     3) nuotrauka atsiveria kaip uždanga ir lėtai priartėja į vietą,
-     4) slenkant žemyn nuotrauka juda šiek tiek lėčiau nei puslapis (js/site.js).
-   Jei sistemoje įjungta „mažiau judesio“, efektų nėra. */
+     2) fono dėmės labai lėtai plaukioja (vienas ciklas ~30 s).
+   Jei sistemoje įjungta „mažiau judesio“, fonas stovi vietoje. */
 
 /* 6. Hero ------------------------------------------------------------------ */
-/* Užima visą pirmą ekraną (be meniu juostos), rodyklė lieka apačioje */
+/* Užima visą pirmą ekraną (be meniu juostos): vardas per vidurį, rodyklė apačioje */
 .hero {
+  position: relative;
+  isolation: isolate;
   min-height: calc(100svh - 68px);
-  display: flex; flex-direction: column;
-  padding: clamp(40px, 7vw, 96px) 0 20px;
-  overflow: hidden;
-}
-.hero-grid {
-  flex: 1;
   display: grid;
-  grid-template-columns: 1fr minmax(280px, var(--hero-photo-width));
-  gap: clamp(40px, 7vw, 112px);
-  align-items: end;
-  align-content: center;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  padding: 0 var(--gutter) 24px;
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(180deg, var(--hero-deep) 0%, var(--bg) 100%);
 }
 
-/* Vardas: kiekvienas žodis savo „langelyje“, iš kurio išnyra */
-.hero .display { font-size: clamp(3.25rem, 8vw, 6.5rem); }
+/* Išsiliejusios dėmės, kurios lėtai juda */
+.hero::before {
+  content: "";
+  position: absolute; inset: -35%;
+  z-index: -2;
+  background:
+    radial-gradient(38% 32% at 28% 34%, var(--hero-deep), transparent),
+    radial-gradient(34% 30% at 74% 28%, var(--hero-soft), transparent),
+    radial-gradient(42% 36% at 62% 66%, var(--hero-deep), transparent),
+    radial-gradient(30% 28% at 36% 72%, var(--hero-soft), transparent);
+  filter: blur(30px);
+  will-change: transform;
+}
+/* Apačioje fonas švelniai pereina į puslapio spalvą, kad nebūtų ribos */
+.hero::after {
+  content: "";
+  position: absolute; inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 40%, var(--bg) 100%);
+  pointer-events: none;
+}
+
+/* Vardas */
+.hero-name {
+  align-self: center;
+  font-size: clamp(3.5rem, 10vw, 8.25rem);
+  letter-spacing: -.01em;
+}
 .hero .word {
   display: inline-block;
   overflow: hidden;
@@ -34,49 +58,30 @@
 }
 .hero .word > span { display: inline-block; }
 
-/* Plona linija tarp vardo ir šūkio */
-.hero-rule {
-  display: block;
-  width: 72px; height: 1px;
-  margin: 28px 0 0;
-  background: var(--ink);
-  transform-origin: left;
-}
-.hero .tagline { margin-top: 20px; }
-
 /* Rodyklė žemyn per centrą */
 .scroll-cue {
-  align-self: center;
   display: grid; place-items: center;
-  width: 44px; height: 44px; margin-top: 28px;
+  width: 44px; height: 44px;
   color: var(--muted);
   transition: color .2s var(--ease);
 }
 .scroll-cue:hover { color: var(--ink); }
 
-/* Nuotrauka: lėtas judėjimas slenkant (reikšmę --hero-shift nustato js/site.js) */
-.hero-figure img { transform: translateY(var(--hero-shift, 0px)) scale(1.1); }
-
 @media (prefers-reduced-motion: no-preference) {
-  .hero .word > span { animation: hero-rise 1.1s cubic-bezier(.2, .7, .1, 1) both; }
-  .hero .word:nth-child(2) > span { animation-delay: .12s; }
+  .hero::before { animation: hero-drift 32s ease-in-out infinite alternate; }
 
-  .hero-rule { animation: hero-draw .9s var(--ease) .55s both; }
-  .hero .tagline { animation: hero-fade 1s var(--ease) .75s both; }
+  .hero .word > span { animation: hero-rise 1.2s cubic-bezier(.2, .7, .1, 1) .1s both; }
+  .hero .word:nth-child(2) > span { animation-delay: .24s; }
 
-  .hero-figure { animation: hero-curtain 1.4s cubic-bezier(.7, 0, .2, 1) .15s both; }
-  .hero-figure img { animation: hero-zoom 2.4s cubic-bezier(.2, .7, .1, 1) .15s both; }
+  .scroll-cue { animation: hero-fade .8s var(--ease) 1.1s both; }
+  .scroll-cue svg { animation: cue 2.4s var(--ease) 1.9s infinite; }
 
-  .scroll-cue { animation: hero-fade .8s var(--ease) 1.4s both; }
-  .scroll-cue svg { animation: cue 2.4s var(--ease) 2.2s infinite; }
-
-  @keyframes hero-rise    { from { transform: translateY(105%); } to { transform: none; } }
-  @keyframes hero-draw    { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes hero-fade    { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  @keyframes hero-curtain { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
-  @keyframes hero-zoom    { from { scale: 1.18; } to { scale: 1; } }
+  @keyframes hero-drift {
+    0%   { transform: translate3d(-5%, -3%, 0) rotate(0deg)  scale(1); }
+    50%  { transform: translate3d(4%, 2%, 0)   rotate(10deg) scale(1.08); }
+    100% { transform: translate3d(-2%, 5%, 0)  rotate(-6deg) scale(1.03); }
+  }
+  @keyframes hero-rise { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes hero-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @keyframes cue { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-figure img { transform: none; }
 }
